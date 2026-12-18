@@ -121,7 +121,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </style>
 </head>
 <body>
-<header><h1>Soda Trot</h1><p id="sub">시험판 9 (냄새 걷기·파도·비둘기·자전거 수정 · 배경 효과)</p></header>
+<header><h1>Soda Trot</h1><p id="sub">시험판 10 (6~10단계 · 집 앞 엔딩)</p></header>
 <main>
   <div id="stage">
     <button id="pz" type="button">일시정지</button><button id="fs" type="button">전체화면</button><div id="pauseM" hidden><div class="card"><b>잠깐 쉬어요</b><div class="row"><button class="main" id="pResume" type="button">계속하기</button></div><div class="row"><button id="pRestart" type="button">이 단계 처음부터</button><button id="pEnd" type="button">도착 장면 바로 보기</button></div><small>단계 골라서 시험하기</small><div class="row" id="pStages"></div></div></div><button class="tbtn" id="tDuck" type="button">엎드리기</button><button class="tbtn" id="tJump" type="button">점프</button><div id="light"></div><div id="vig"></div><div id="touchHint"><div>왼쪽 꾹 누르기<br>엎드리기</div><div>오른쪽 탭<br>점프</div></div><div id="flash"></div><div id="hud"><span class="pill" id="treats">간식 0</span><span class="pill" id="dist">0%</span><span class="pill" id="power"></span></div>
@@ -139,6 +139,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="soda_glb.js"></script>
+<script>if(/s10/.test(location.hash))document.write('<script src="yeju_glb.js"><\/script>')</script>
 <script>
 {
 /* 단계 설정. 주소 끝 #s2 = 2단계, #s2end = 2단계 끝 바로 보기 */
@@ -170,9 +171,39 @@ const CFG={
    back:[['tree',2.6,.6,-3.8],['lamp',2,.1,-2.9]],mid:[['bench',.7],['shrub',.6],['cosmos',.5],['bin',.55],['hedge',.4]],front:[['shrub',.5],['cosmos',.45]],
    low:'cone',lowH:.5,sign:['lamp',1.9],spot:['mat',.3,1.1],
    title:'5단계 도착!',story:'돗자리에서 언니 냄새를 찾았어요 · 거의 다 왔어요!',help:'거치대는 두 번 점프, 마주 오는 자전거도 두 번 점프! 비둘기가 날아오르면 엎드리고, 공은 굴러와요.',
-   layout:[[8,'line'],[15,'low'],[22,'ball'],[30,'arch'],[37,'pigeon'],[45,'rackHigh'],[54,'bike'],[63,'line'],[69,'shield'],[72,'ball'],[80,'pigeon'],[88,'low'],[93,'low'],[100,'rack'],[109,'bike'],[117,'mag'],[120,'pigeon'],[128,'ball'],[136,'rackHigh'],[145,'bike'],[153,'big'],[157,'line'],[164,'pigeon'],[172,'ball'],[180,'wing'],[183,'high'],[192,'bike'],[201,'rack'],[210,'pigeon'],[218,'ball'],[226,'bike'],[235,'line'],[243,'low'],[250,'line']]}};
-const LAST=5;
-const hm=location.hash.match(/s(\d)/);const SN=hm&&CFG[+hm[1]]?+hm[1]:1,C=CFG[SN];
+   layout:[[8,'line'],[15,'low'],[22,'ball'],[30,'arch'],[37,'pigeon'],[45,'rackHigh'],[54,'bike'],[63,'line'],[69,'shield'],[72,'ball'],[80,'pigeon'],[88,'low'],[93,'low'],[100,'rack'],[109,'bike'],[117,'mag'],[120,'pigeon'],[128,'ball'],[136,'rackHigh'],[145,'bike'],[153,'big'],[157,'line'],[164,'pigeon'],[172,'ball'],[180,'wing'],[183,'high'],[192,'bike'],[201,'rack'],[210,'pigeon'],[218,'ball'],[226,'bike'],[235,'line'],[243,'low'],[250,'line']]},
+ 6:{name:'낙엽길',course:280,speed:5.3,sky:'#f6dcb4',fog:'#f3e2c8',pathTint:'#f1dcc8',curb:'#b9876a',grassB:'#b9853f',grassF:'#a9783a',petal:'#ffb347',
+   sz:{ginkgo:[491,520],maple:[513,496],bench:[423,302],wall:[427,268],leaves_s:[520,252],mushroom:[286,255],scarf:[425,311],lamp:[101,520],leafpile:[520,202],burr:[344,294],acorn:[279,324],squirrel1:[437,289],squirrel2:[380,313],gust:[424,350]},
+   back:[['ginkgo',2.6,.6,-3.8],['maple',2.3,.5,-3.2]],mid:[['bench',.7],['wall',.55],['leaves_s',.3],['mushroom',.35],['lamp',1.8]],front:[['leaves_s',.3],['mushroom',.3]],
+   low:'burr',lowH:.42,sign:['lamp',1.9],spot:['scarf',.32,1.1],
+   title:'6단계 도착!',story:'목도리에서 언니 냄새를 찾았어요 · 바람이 차가워져요!',help:'낙엽 더미는 점프, 다람쥐가 폴짝 달려와요. 낙엽 회오리는 엎드려서 피해요!',
+   layout:[[8,'line'],[15,'low'],[22,'leafpile'],[30,'arch'],[37,'squirrel'],[45,'gust'],[53,'lowArch'],[61,'leafpile'],[66,'shield'],[70,'squirrel'],[78,'gust'],[86,'line'],[92,'acorn'],[100,'leafpile'],[108,'gust'],[115,'mag'],[119,'squirrel'],[127,'low'],[134,'arch'],[141,'leafpile'],[149,'gust'],[156,'big'],[160,'squirrel'],[168,'line'],[175,'acorn'],[182,'wing'],[186,'high'],[194,'leafpile'],[202,'gust'],[210,'squirrel'],[218,'low'],[226,'arch'],[234,'leafpile'],[242,'gust'],[250,'squirrel'],[258,'line'],[266,'low'],[272,'line']]},
+ 7:{name:'눈 오던 날 제주',course:300,speed:5.4,sky:'#e3ebf3',fog:'#eef2f6',pathTint:'#ffffff',curb:'#c9d3dc',grassB:'#e8eef3',grassF:'#dfe7ee',petal:'#ffffff',
+   sz:{tangerine_tree:[520,517],camellia:[516,440],pine:[449,520],basalt:[480,373],crate:[516,397],snowman:[353,440],tangerines:[428,362],hedge:[520,345],stonewall:[520,454],snowball:[493,454],ice:[520,140],branch:[520,367],snowclump:[378,410],snowbank:[520,206]},
+   back:[['tangerine_tree',2.2,.5,-3.6],['pine',2.4,.5,-3.8]],mid:[['camellia',.8],['basalt',.55],['crate',.5],['snowman',.7],['hedge',.5]],front:[['hedge',.45],['basalt',.4]],
+   low:'snowbank',lowH:.38,sign:['tangerine_tree',1.9],spot:['tangerines',.3,1.1],
+   title:'7단계 도착!',story:'귤에서 언니 냄새를 찾았어요 · 이제 조금만 더!',help:'돌담은 두 번 점프, 눈덩이가 굴러와요. 빙판은 미끄러져서 빨라지고, 눈 쌓인 가지는 엎드려서 피해요!',
+   layout:[[8,'line'],[15,'low'],[22,'snowball'],[30,'arch'],[37,'ice'],[44,'stonewall'],[52,'branch'],[60,'lowArch'],[66,'shield'],[70,'snowball'],[78,'stonewallHigh'],[86,'ice'],[92,'branch'],[100,'line'],[106,'snowball'],[114,'mag'],[118,'stonewall'],[126,'branch'],[133,'ice'],[140,'arch'],[147,'snowball'],[155,'big'],[159,'stonewallHigh'],[167,'branch'],[175,'line'],[182,'snowball'],[189,'wing'],[193,'high'],[200,'ice'],[207,'stonewall'],[215,'branch'],[222,'snowball'],[230,'low'],[237,'arch'],[244,'stonewall'],[252,'branch'],[259,'snowball'],[266,'ice'],[273,'line'],[281,'low'],[290,'line']]},
+ 8:{name:'냄새 맡기 구간',course:150,speed:4.2,sky:'#e8f2c8',fog:'#eef3d8',pathTint:'#efe4cc',curb:'#a9b46a',grassB:'#7fae4a',grassF:'#77a545',petal:'#ffe9a0',
+   sz:{dandelion:[214,425],clover:[404,309],grass:[459,413],mushroom:[285,240],wildflower:[393,336],leaf:[318,242],blanket:[520,289],stone:[437,181]},
+   back:[['grass',1.6,.4,-3.2],['dandelion',1.5,.4,-2.9]],mid:[['clover',.45],['grass',.6],['mushroom',.35],['wildflower',.45],['stone',.25]],front:[['grass',.55],['clover',.4],['wildflower',.4]],
+   low:'stone',lowH:.3,sign:['dandelion',1.6],spot:['blanket',.36,1.1],
+   title:'보너스 도착!',story:'할머니댁 담요에서 언니 냄새를 찾았어요 · 냄새가 점점 진해져요!',help:'보너스 구간! 부딪히는 건 없어요. 금빛 냄새 길을 따라 간식을 모아요.',
+   layout:[[6,'scent'],[18,'scent'],[30,'arch'],[38,'scent'],[50,'high'],[56,'scent'],[66,'mag'],[70,'scent'],[82,'arch'],[90,'scent'],[102,'scent'],[112,'high'],[118,'scent'],[130,'scent'],[142,'line']]},
+ 9:{name:'유모차 구간',course:240,speed:5.8,sky:'#cfe8f7',fog:'#e6f0ee',pathTint:'#f6efe2',curb:'#c9bfa8',grassB:'#86b85a',grassF:'#7dae52',petal:'#ffd6e4',
+   sz:{tree:[513,520],tulips:[520,342],bench:[502,340],balloons:[351,520],bush:[496,359],sign:[272,362],babyblanket:[520,269],basket:[418,369],bump:[520,169],puddle:[520,186],bubbles:[520,427],stroller:[440,506],branch:[520,298],ball:[184,178]},
+   back:[['tree',2.6,.5,-3.8],['balloons',1.3,.2,-3]],mid:[['tulips',.45],['bush',.55],['bench',.65],['sign',.7],['basket',.4]],front:[['bush',.5],['tulips',.4]],
+   low:'bump',lowH:.22,sign:['balloons',1.7],spot:['babyblanket',.3,1.1],
+   title:'9단계 도착!',story:'유모차 담요에서 언니 냄새를 찾았어요 · 집이 보여요!',help:'유모차를 타고 쌩쌩! 과속방지턱·물웅덩이·공은 점프, 나뭇가지는 엎드리기. 비눗방울을 모아요!',
+   layout:[[8,'line'],[15,'bump'],[22,'bubbles'],[28,'puddle'],[35,'arch'],[42,'branch'],[49,'rball'],[56,'bubbles'],[62,'shield'],[66,'bump'],[73,'puddle'],[80,'branch'],[87,'bubbles'],[94,'rball'],[101,'bump'],[108,'mag'],[112,'puddle'],[119,'branch'],[126,'bubbles'],[133,'big'],[137,'bump'],[144,'rball'],[151,'puddle'],[158,'bubbles'],[165,'branch'],[172,'wing'],[176,'high'],[184,'bump'],[191,'puddle'],[198,'rball'],[205,'bubbles'],[212,'branch'],[220,'bump'],[228,'line']]},
+ 10:{name:'집 앞',course:200,speed:4.6,sky:'#f6cfb4',fog:'#f3dcc8',pathTint:'#ece2d6',curb:'#b5a593',grassB:'#9c8f78',grassF:'#8f836e',petal:'#ffd9a0',
+   sz:{pot:[432,486],flowerpots:[427,261],mailbox:[233,375],gate:[520,505],persimmon:[513,520],lamp:[182,515],bike:[451,329],shoerack:[358,323],box:[477,346],pots:[320,394],can:[515,357],clothes:[520,310],bin:[325,375],leafpile:[520,245]},
+   back:[['persimmon',2.4,.5,-3.6],['lamp',1.9,.1,-2.9]],mid:[['pot',.7],['flowerpots',.4],['mailbox',.75],['bike',.7],['shoerack',.55]],front:[['flowerpots',.4],['pot',.55]],
+   low:'can',lowH:.4,sign:['lamp',1.9],spot:['shoerack',.5,1.1],
+   title:'집에 왔어요!',story:'언니를 찾았어요 · 소다야, 여행 끝까지 와줘서 고마워',help:'마지막 길! 상자·물뿌리개는 점프, 화분 더미는 높이 점프, 빨랫줄은 엎드리기. 문 앞에서 언니가 기다려요.',
+   layout:[[8,'line'],[16,'box'],[24,'arch'],[32,'low'],[40,'clothes'],[48,'line'],[55,'pots'],[63,'shield'],[67,'box'],[75,'clothes'],[83,'arch'],[91,'bin'],[99,'line'],[106,'low'],[114,'clothes'],[122,'big'],[126,'box'],[134,'arch'],[142,'pots'],[150,'clothes'],[158,'line'],[166,'low'],[174,'line'],[182,'box'],[190,'line']]}};
+const LAST=10;
+const hm=location.hash.match(/s(\d+)/);const SN=hm&&CFG[+hm[1]]?+hm[1]:1,C=CFG[SN];
 let best={};try{best=JSON.parse(localStorage.getItem('sodaTrot.stars')||'{}')}catch(e){}
 const stage=document.getElementById('stage');
 const R=new THREE.WebGLRenderer({antialias:true});
@@ -318,19 +349,25 @@ function ambTex(k){const c=document.createElement('canvas');c.width=c.height=64;
   if(k==='bfly'){for(const sx of[-1,1]){g.fillStyle=sx<0?'#ffb347':'#ffc86b';g.beginPath();g.ellipse(sx*11,-5,11,9,sx*.4,0,6.28);g.fill();g.fillStyle='#ffd98e';g.beginPath();g.ellipse(sx*8,8,7,6,0,0,6.28);g.fill()}g.fillStyle='#5a3a24';g.fillRect(-2,-12,4,24)}
   if(k==='glow'){const r=g.createRadialGradient(0,0,0,0,0,30);r.addColorStop(0,'rgba(255,240,190,1)');r.addColorStop(.35,'rgba(255,220,140,.5)');r.addColorStop(1,'rgba(255,220,140,0)');g.fillStyle=r;g.fillRect(-32,-32,64,64)}
   if(k==='spark'){g.fillStyle='#fff';g.beginPath();for(let i=0;i<8;i++){const a=i/8*6.28,r=i%2?4:26;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.fill()}
+  if(k==='leaf'){g.rotate(.6);g.fillStyle=['#e8742c','#f2b134','#c9452a'][Math.random()*3|0];g.beginPath();g.moveTo(0,-20);g.quadraticCurveTo(14,-4,0,20);g.quadraticCurveTo(-14,-4,0,-20);g.fill();g.strokeStyle='#7a3f1c';g.lineWidth=2;g.beginPath();g.moveTo(0,-18);g.lineTo(0,18);g.stroke()}
+  if(k==='snow'){const r=g.createRadialGradient(0,0,0,0,0,14);r.addColorStop(0,'#fff');r.addColorStop(.6,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.beginPath();g.arc(0,0,14,0,6.28);g.fill()}
+  if(k==='bub'){g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;g.beginPath();g.arc(0,0,20,0,6.28);g.stroke();g.fillStyle='rgba(190,225,255,.25)';g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(-8,-8,5,3,-.7,0,6.28);g.fill()}
   if(k==='bird'){g.strokeStyle='#4a4058';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(-20,-4);g.quadraticCurveTo(-9,-12,0,2);g.quadraticCurveTo(9,-12,20,-4);g.stroke()}
   return new THREE.CanvasTexture(c)}
-const AMBK={1:[['petal',26]],2:[['seed',14],['bfly',3]],3:[['bfly',6],['glow',14]],4:[['spark',16],['bird',3]],5:[['glow',18],['bird',4]],6:[['petal',0]]}[SN]||[];
+const AMBK={1:[['petal',26]],2:[['seed',14],['bfly',3]],3:[['bfly',6],['glow',14]],4:[['spark',16],['bird',3]],5:[['glow',18],['bird',4]],6:[['leaf',24]],7:[['snow',40]],8:[['glow',30],['seed',8]],9:[['bub',12],['bfly',3]],10:[['glow',12],['bird',3]]}[SN]||[];
 const amb=[];for(const [k,n] of AMBK){const t=ambTex(k);for(let i=0;i<n;i++){const add2=k==='glow'||k==='spark';
   const m=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,fog:false,blending:add2?THREE.AdditiveBlending:THREE.NormalBlending}));
   const u={k,ph:Math.random()*6.28,sp:.6+Math.random()*.8};m.userData=u;m.visible=false;scene.add(m);amb.push(m)}}
 function ambPlace(m,first){const u=m.userData,k=u.k,cx=camX;
   if(k==='spark'){m.position.set(cx-9+Math.random()*18,1.55+Math.random()*.9,-5);m.scale.setScalar(.18+Math.random()*.2);return}
   if(k==='bird'){m.position.set(cx+(first?Math.random()*16-8:9),2.6+Math.random()*1.4,-4.6);m.scale.set(.45,.45,1);return}
-  const far=Math.random();m.position.set(cx-8+Math.random()*16+(first?0:9),first?Math.random()*4:(k==='petal'||k==='seed'?4.2:.4+Math.random()*2.6),-3.5+far*4.5);
-  const s={petal:.26,seed:.32,bfly:.38,glow:.3}[k]*(.7+far*.6);m.scale.set(s,s,1)}
+  const far=Math.random();m.position.set(cx-8+Math.random()*16+(first?0:9),first?Math.random()*4:(k==='petal'||k==='seed'||k==='leaf'||k==='snow'?4.2:k==='bub'?.1:.4+Math.random()*2.6),-3.5+far*4.5);
+  const s={petal:.26,seed:.32,bfly:.38,glow:.3,leaf:.3,snow:.13,bub:.3}[k]*(.7+far*.6);m.scale.set(s,s,1)}
 function ambStep(dt){for(const m of amb){const u=m.userData,p=m.position;if(!u.init){u.init=1;ambPlace(m,true);m.visible=true}u.ph+=dt;
   if(u.k==='petal'){p.x-=(.5+u.sp*.5)*dt;p.y-=.45*u.sp*dt;p.x+=Math.sin(u.ph*2)*.01;m.material.rotation=u.ph*1.5}
+  if(u.k==='leaf'){p.x-=(.7+u.sp*.6)*dt;p.y-=.5*u.sp*dt;p.x+=Math.sin(u.ph*1.6)*.012;m.material.rotation=Math.sin(u.ph*2)*1.2}
+  if(u.k==='snow'){p.y-=(.35+u.sp*.3)*dt;p.x+=Math.sin(u.ph*.9+u.sp*5)*.004-.1*dt}
+  if(u.k==='bub'){p.y+=.3*u.sp*dt;p.x+=Math.sin(u.ph*1.2)*.006}
   if(u.k==='seed'){p.x-=.35*u.sp*dt;p.y+=Math.sin(u.ph*1.3)*.004-.05*dt}
   if(u.k==='bfly'){p.x+=Math.sin(u.ph*.7)*.9*dt-.15*dt;p.y+=Math.cos(u.ph*1.1)*.5*dt;m.scale.x=Math.abs(Math.sin(u.ph*14))*m.scale.y*.9+m.scale.y*.15}
   if(u.k==='glow'){p.x+=Math.sin(u.ph*.5)*.12*dt;p.y+=Math.cos(u.ph*.6)*.1*dt;m.material.opacity=.35+Math.sin(u.ph*1.7)*.3}
@@ -350,7 +387,7 @@ function bone(color,big){const g=new THREE.Group(),m=M(color,{roughness:.5});
 
 const COURSE=C.course; // 코스 길이(m)
 /* 3D 예주 (도착 지점에서 기다림 → 쪼그려 팔 벌림 → 소다 안기). 동작 Wait·Crouch·Hug */
-const FINAL=false; // 마지막 단계(집 앞)에서만 true: 예주가 나와 안기기. 1~9단계는 장소별 도착 동작
+const FINAL=SN===10; // 마지막 단계(집 앞)에서만 true: 예주가 나와 안기기. 1~9단계는 장소별 도착 동작
 const BX=COURSE+1.8,SX=BX-.9; // 도착: 냄새 나는 물건(BX, 1단계 벤치 · 2단계 슬리퍼) 앞(SX)에 멈춰 킁킁 → 귀 쫑긋 → 빙글 점프
 const YX=COURSE+2.6,YA=.55;let HD=.26,HX=YX-HD*Math.cos(YA),HZ=.05+HD*Math.sin(YA),HY=.22,HP=.9; // YA: 예주·소다를 화면 쪽으로 돌린 각도(얼굴 보이게) // 안긴 자리: 소다가 몸을 세워(HP 라디안) 예주 가슴에 붙고 앞발은 어깨에
 const yeju=new THREE.Group();yeju.position.set(YX,0,.05);yeju.rotation.y=YA;scene.add(yeju);let yMix=null,yActs={},yCur=null;
@@ -372,7 +409,9 @@ const PAT={line:[[0,.55],[.6,.55],[1.2,.55],[1.8,.55]],arch:[0,1,2,3,4].map(i=>[
   jangdokHigh:[0,1,2,3,4].map(i=>[i*.55-1.1,2.05+Math.sin(i/4*Math.PI)*.45]),laundryLow:[[-1,.32],[-.4,.32],[.2,.32],[.8,.32]],
   deck:[[-.6,1.05],[0,1.05],[.6,1.05]],deck2:[[-.7,1.05],[0,1.05],[1.3,1.6],[2.6,1.05],[3.3,1.05]],hen:[[4,1.45]],
   creek:[0,1,2,3,4].map(i=>[i*.55-1.1,.6+Math.sin(i/4*Math.PI)*1.1]),haystackHigh:[0,1,2,3,4].map(i=>[i*.55-1.1,1.95+Math.sin(i/4*Math.PI)*.45]),
-  rackHigh:[0,1,2,3,4].map(i=>[i*.55-1.1,2+Math.sin(i/4*Math.PI)*.45]),wave:[[0,1.5]],gull:[[2,.32],[2.6,.32]],pigeon:[[1.5,.32],[2.1,.32]]};
+  rackHigh:[0,1,2,3,4].map(i=>[i*.55-1.1,2+Math.sin(i/4*Math.PI)*.45]),wave:[[0,1.5]],gull:[[2,.32],[2.6,.32]],pigeon:[[1.5,.32],[2.1,.32]],
+  leafpile:[[0,1.35]],gust:[[0,.32],[.6,.32]],stonewallHigh:[0,1,2,3,4].map(i=>[i*.55-1.1,2+Math.sin(i/4*Math.PI)*.45]),branch:[[-.4,.32],[.3,.32]],
+  scent:[0,1,2,3,4,5,6,7,8,9].map(i=>[i*.65,.5+Math.sin(i/9*Math.PI*2)*.25+(i%5===2?.6:0)]),bubbles:[[0,.9],[.55,1.35],[1.1,.9],[1.65,1.35]],puddle:[[0,1.2]],clothes:[[-.6,.32],[0,.32],[.6,.32]]};
 const DECK_TOP=.46,DECK_H=.74; // 평상 윗면 높이(m) · 그림 높이
 const TOTAL=LAYOUT.reduce((n,[x,k])=>n+(PAT[k]?PAT[k].length:0),0);
 let rnd=1;const RN=()=>{rnd=(rnd*16807)%2147483647;return(rnd-1)/2147483646}; // 소품 배치는 매번 같게
@@ -398,6 +437,24 @@ function spawn(x,k){
   if(k==='gull'){const o=add(spr('gull2',.55,x+8,.15));o.position.y=.95;o.userData={kind:'flags',mv:'gull',x0:-.35,x1:.45,over:2.2};obst.push(o)}
   if(k==='bike'){const o=add(spr('cyclist',1.45,x+9,.15));o.userData={kind:'rock',tall:1,mv:'bike',x0:-.5,x1:.7,top:1.05};obst.push(o)}
   if(k==='pigeon'){for(const d of[0,.45,.9]){const o=add(spr('pigeon1',.42,x+d,.1+d*.3));o.userData={kind:'rock',mv:'pigeon',x0:-.05,x1:.2,top:.28};obst.push(o)}}
+  // 6~10단계
+  if(k==='leafpile'){const o=add(spr('leafpile',.42,x,.08));o.userData={kind:'rock',leaf:1,x0:-.45,x1:.65,top:.4};obst.push(o)}
+  if(k==='acorn'){const o=add(spr('acorn',.45,x,.1));o.userData={kind:'rock',x0:-.12,x1:.32,top:.42};obst.push(o)}
+  if(k==='squirrel'){const o=add(spr('squirrel1',.48,x+7,.15,true));o.userData={kind:'rock',mv:'squirrel',x0:-.12,x1:.35,top:.42};obst.push(o)}
+  if(k==='gust'){const o=add(spr('gust',.95,x+6,.2));o.position.y=.62;o.userData={kind:'flags',mv:'gust',x0:-.35,x1:.45,over:1.6};obst.push(o)}
+  if(k==='snowball'){const o=add(sprC('snowball',.9,x+7,.1));o.userData={kind:'rock',mv:'roll',v:2.4,r:.45,x0:-.25,x1:.55,top:.75};obst.push(o)}
+  if(k==='stonewall'||k==='stonewallHigh'){const o=add(spr('stonewall',1.2,x,.05));o.userData={kind:'rock',tall:1,x0:-.6,x1:.85,top:1.0};obst.push(o)}
+  if(k==='ice'){const o=add(spr('ice',.2,x,.25));o.scale.y=.6;o.userData={kind:'ice',x0:-.9,x1:.9};obst.push(o)}
+  if(k==='branch'){const o=add(spr('branch',SN===7?.75:.6,x,.3));o.position.y=SN===7?.98:1.0;o.userData={kind:'flags',x0:-.75,x1:.6,over:1.25};obst.push(o)}
+  if(k==='bump'){const o=add(spr('bump',.22,x,.1));o.userData={kind:'rock',x0:-.45,x1:.6,top:.24};obst.push(o)}
+  if(k==='puddle'){const o=add(spr('puddle',.24,x,.15));o.scale.x=1.15;o.userData={kind:'gap',w:.6,splash:1};obst.push(o)}
+  if(k==='rball'){const o=add(sprC('ball',.38,x+7,.1));o.userData={kind:'rock',mv:'ball',v:2.8,r:.19,x0:-.1,x1:.3,top:.4};obst.push(o)}
+  if(k==='box'){const o=add(spr('box',.5,x,.08));o.userData={kind:'rock',x0:-.3,x1:.5,top:.5};obst.push(o)}
+  if(k==='pots'){const o=add(spr('pots',.75,x,.08));o.userData={kind:'rock',x0:-.2,x1:.45,top:.72};obst.push(o)}
+  if(k==='bin'){const o=add(spr('bin',.8,x,.05));o.userData={kind:'rock',x0:-.25,x1:.5,top:.78};obst.push(o)}
+  if(k==='clothes'){const o=add(spr('clothes',1.5,x,.4));o.userData={kind:'flags',x0:-1.1,x1:.9,over:1.35};obst.push(o)}
+  if(k==='bubbles'||k==='scent'){for(const [dx,y] of PAT[k]){let b;if(k==='bubbles'){b=new THREE.Sprite(new THREE.SpriteMaterial({map:ITX.bubble,transparent:true,depthWrite:false}));b.scale.set(.42,.42,1)}else b=bone('#ffd56b');
+    add(b);b.position.set(x+dx,y,0);b.userData={kind:'treat'};items.push(b)}return}
   if(k==='mag'||k==='shield'||k==='wing'){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:ITX[{mag:'magnet',shield:'bubble',wing:'feather'}[k]],transparent:true,depthWrite:false}));sp.scale.set(.6,.6,1);sp.position.set(x,1.25,0);sp.userData={kind:k,bob:1};add(sp);items.push(sp)}
   if(k==='big'){const b=add(bone('#ef4b3b',true));b.position.set(x,1.5,0);b.userData={kind:'big'};items.push(b)}
   for(const [dx,y] of PAT[k]||[]){const b=add(bone('#f3dcb4'));b.position.set(x+dx,y,0);b.userData={kind:'treat'};items.push(b)}}
@@ -427,7 +484,7 @@ function generate(upTo){
   while(li<LAYOUT.length&&LAYOUT[li][0]<upTo){spawn(...LAYOUT[li]);li++}
   if(!finish&&genX>=COURSE){finish=new THREE.Group();finish.add(spr(C.sign[0],C.sign[1],0,0));
     const t=new THREE.Sprite(new THREE.SpriteMaterial({map:heartTex('도착!','#e8552f'),transparent:true,depthWrite:false}));t.scale.set(1.6,.8,1);t.position.set(0,2,0);finish.add(t);
-    if(!FINAL)finish.add(spr(C.spot[0],C.spot[1],BX-COURSE,C.spot[2]));
+    if(!FINAL)finish.add(spr(C.spot[0],C.spot[1],BX-COURSE,C.spot[2]));else finish.add(spr('gate',2.5,YX-COURSE+1.1,.15));
     finish.position.set(COURSE,0,-1.3);scene.add(finish)}
 }
 function add(o){scene.add(o);return o}
@@ -449,7 +506,7 @@ function mote(x,y,z,o){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:o.
   m.position.set(x,y,z);m.scale.setScalar(o.s||.18);m.userData=Object.assign({t:0,life:1,vx:0,vy:0,vz:0,grow:0},o);scene.add(m);motes.push(m);return m}
 const rays=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:raysTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,opacity:0}));rays.visible=false;scene.add(rays);
 let bang=null;
-const texPlus=heartTex('+1','#e8552f'),texBig=heartTex('왕소다!','#d8342a'),texJump=heartTex('점프!','#3b7d74'),texDuck=heartTex('엎드려요!','#3b7d74'),texOops=heartTex('앗!','#8a5f40'),texDouble=heartTex('두 번 점프!','#3b7d74'),texLong=heartTex('끝까지 엎드려요!','#3b7d74'),texHen=heartTex('꼬꼬!','#c0392b'),texUp=heartTex('올라가요!','#3b7d74'),texLose=heartTex('간식 -3','#8a5f40'),texCreek=heartTex('개울 점프!','#3b7d74'),texBee=heartTex('벌 조심!','#c08a1a'),texRoll=heartTex('굴러와요!','#8a5f40'),texWave=heartTex('파도!','#2f7fb0'),texBell=heartTex('따릉!','#3b7d74'),texHeart=heartTex('♥','#ef6a8a');
+const texPlus=heartTex('+1','#e8552f'),texBig=heartTex('왕소다!','#d8342a'),texJump=heartTex('점프!','#3b7d74'),texDuck=heartTex('엎드려요!','#3b7d74'),texOops=heartTex('앗!','#8a5f40'),texDouble=heartTex('두 번 점프!','#3b7d74'),texLong=heartTex('끝까지 엎드려요!','#3b7d74'),texHen=heartTex('꼬꼬!','#c0392b'),texUp=heartTex('올라가요!','#3b7d74'),texLose=heartTex('간식 -3','#8a5f40'),texCreek=heartTex('개울 점프!','#3b7d74'),texSlip=heartTex('미끄러~','#5b8fd6'),texPuddle=heartTex('웅덩이 점프!','#3b7d74'),texBee=heartTex('벌 조심!','#c08a1a'),texRoll=heartTex('굴러와요!','#8a5f40'),texWave=heartTex('파도!','#2f7fb0'),texBell=heartTex('따릉!','#3b7d74'),texHeart=heartTex('♥','#ef6a8a');
 function pop(tex,x,y,s=1){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sp.scale.set((tex.userData&&tex.userData.a||2)*.5*s,.5*s,1);sp.position.set(x,y,.3);sp.userData.t=0;scene.add(sp);fx.push(sp)}
 
 /* state */
@@ -477,7 +534,7 @@ $('fs').addEventListener('click',async e=>{e.stopPropagation();
   catch(x){stage.classList.add('full')}
   setFsLabel()});
 document.addEventListener('fullscreenchange',setFsLabel);document.addEventListener('webkitfullscreenchange',setFsLabel);
-const NEXT_NAME={6:'낙엽길'};
+const NEXT_NAME={};
 function go(n,end){location.hash='s'+n+(end?'end':'');location.reload()}
 // 일시정지(12-18 예주): 계속하기 · 이 단계 처음부터 · 도착 장면 바로 보기 · 단계 골라 시험(시험 기간엔 모든 단계 열림)
 const TEST=true;
@@ -493,7 +550,7 @@ addEventListener('keydown',e=>{if(e.code==='Escape'||e.code==='KeyP')pause(!S.pa
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)});
 function drawStages(){let open=TEST;try{open=open||localStorage.getItem('sodaTrot.open')==='1'}catch(e){}
   const el=$('stages');el.innerHTML='';
-  for(const n of [1,2,3,4,5,6]){const b=document.createElement('button');b.type='button';const c=CFG[n],st=best[n]||0,ok=c&&(n===1||open||best[n-1]);
+  for(let n=1;n<=LAST;n++){const b=document.createElement('button');b.type='button';const c=CFG[n],st=best[n]||0,ok=c&&(n===1||open||best[n-1]);
     b.innerHTML=n+'단계 '+(c?c.name:NEXT_NAME[n])+'<small>'+(!c?'준비 중':!ok?'잠김 · 앞 단계 도착하면 열려요':'★★★'.slice(0,st)+'☆☆☆'.slice(0,3-st))+'</small>';
     if(n===SN)b.className='cur';if(!ok||n===SN)b.disabled=!ok;
     b.addEventListener('click',e=>{e.stopPropagation();if(ok&&n!==SN)go(n);else if(n===SN)begin()});el.appendChild(b)}}
@@ -535,6 +592,9 @@ const texMag=heartTex('자석!','#c0392b'),texWing=heartTex('날개!','#3b7d74')
 const bubble=new THREE.Sprite(new THREE.SpriteMaterial({map:ITX.bubble,transparent:true,opacity:.55,depthWrite:false}));bubble.scale.set(2.5,1.75,1);bubble.position.set(.2,.72,0);bubble.visible=false;soda.add(bubble);
 const wingM=new THREE.MeshBasicMaterial({map:ITX.wings_open,transparent:true,alphaTest:.2,side:THREE.DoubleSide,depthWrite:false});
 const wings=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.62),wingM);wings.position.set(-.05,1.0,.05);wings.visible=false;soda.add(wings);
+// 9단계: 소다가 유모차를 타고 달림(유모차 앞판이 다리를 가림, 엎드리면 바구니 안으로 쏙)
+let strl=null;if(SN===9){const [w0,h0]=SZ.stroller,h=1.2,g=new THREE.PlaneGeometry(h*w0/h0,h);g.translate(0,h/2,0);strl=new THREE.Mesh(g,PM.stroller);strl.scale.x=-1;scene.add(strl)}
+const riding=()=>SN===9&&!S.arrive&&!S.end&&!S.leap;
 function setPower(k){const p=$('power');
   if(k==='shield'){S.shield=1;bubble.visible=true;pop(texShield,S.x+1,2.2,1.3);return}
   S.power=k;S.pt=k==='wing'?6:7;p.style.display='inline';pop({big:texBig,mag:texMag,wing:texWing}[k],S.x+1,2.2,1.4);if(k==='wing'){S.jumps=0}}
@@ -551,7 +611,7 @@ function frame(now){
   const dt=S.paused?0:Math.max(0,Math.min((now-last)/1000,.05));last=now;S.t+=dt;
   if(S.run){
     if(!S.arrive&&S.x>=COURSE-3.2){S.arrive=true;S.slide=false;if(FINAL)yPlay('Crouch',.2)}
-    let sp=S.bump>0?-1.6*Math.min(1,S.bump/.2):SPEED*(S.power==='big'?1.1:1);
+    S.slip=Math.max(0,(S.slip||0)-dt);let sp=S.bump>0?-1.6*Math.min(1,S.bump/.2):SPEED*(S.power==='big'?1.1:1)*(S.slip>0?1.4:1);
     if(!FINAL&&S.arrive&&S.y<=.01){S.run=false;S.end=1;S.et=0;S.vx=sp;S.slide=false}
     if(FINAL&&S.arrive&&S.x>=YX-1.7){S.run=false;S.leap=1;S.lt=0;S.lx=S.x;S.ly=S.y;S.vy=0;if(acts.Jump){acts.Jump.reset().play();if(cur&&cur!==acts.Jump)cur.crossFadeTo(acts.Jump,.1,false);cur=acts.Jump}}
     S.force=Math.max(0,S.force-dt);
@@ -610,13 +670,15 @@ function frame(now){
   tongue.visible=S.run;
   if(mixer){
     model.scale.set(len,1,1);model.position.y=S.slide?0:0;
-    const want=S.end===1?(acts.SniffWalk?'SniffWalk':'Sniff'):S.end===2&&acts.Perk?'Perk':S.stT>0&&acts.Stumble?'Stumble':S.end===3?'Jump':S.end===4?(S.et-S.e4>2.4?'Idle':'Perk'):S.leap===2&&acts.Hugged?'Hugged':S.leap===1?'Jump':!S.run?'Idle':(S.slide||S.force>0)&&S.y<=(S.fl||0)+.01?'Slide':(S.y>(S.fl||0)+.01||S.vy>0)?'Jump':'Run';
+    const want0=S.end===1?(acts.SniffWalk?'SniffWalk':'Sniff'):S.end===2&&acts.Perk?'Perk':S.stT>0&&acts.Stumble?'Stumble':S.end===3?'Jump':S.end===4?(S.et-S.e4>2.4?'Idle':'Perk'):S.leap===2&&acts.Hugged?'Hugged':S.leap===1?'Jump':!S.run?'Idle':(S.slide||S.force>0)&&S.y<=(S.fl||0)+.01?'Slide':(S.y>(S.fl||0)+.01||S.vy>0)?'Jump':'Run';
+    const want=riding()&&(want0==='Run'||want0==='Jump')?'Idle':want0;
     if(want==='Jump'&&cur===acts.Jump&&S.vy>0&&S.jumpT!==S.jumps){acts.Jump.reset().play()}
     S.jumpT=S.jumps;if(want==='Stumble'&&cur!==acts.Stumble)acts.Stumble.reset();play(want,want==='Stumble'?.06:.15);if(acts.Stumble)acts.Stumble.timeScale=1.4;
     if(acts.Run)acts.Run.timeScale=1.6;if(acts.SniffWalk)acts.SniffWalk.timeScale=1;if(acts.Jump)acts.Jump.timeScale=1.4;
     mixer.update(S.stop>0?0:dt)}
   S.stop=Math.max(0,(S.stop||0)-dt);S.stT=Math.max(0,(S.stT||0)-dt);
-  S.lift=(S.lift||0)+(((S.end===1)?.05:0)-(S.lift||0))*Math.min(1,dt*6);
+  S.lift=(S.lift||0)+(((S.end===1)?.05:riding()?(S.slide?.36:.46):0)-(S.lift||0))*Math.min(1,dt*(riding()?14:6));
+  if(strl&&riding()){strl.position.set(S.x+.05,S.y+Math.abs(Math.sin(S.t*14))*.015,.3);strl.rotation.z=S.vy*.012}
   soda.position.set(S.x,S.y*(1/scl)*scl+S.lift,S.z||0);
   wings.visible=S.power==='wing';if(wings.visible){S.flap=Math.max(0,(S.flap||0)-dt);wingM.map=(S.flap>0?Math.floor(S.t*16)%2:S.y>.05&&Math.floor(S.t*6)%2)?ITX.wings_fold:ITX.wings_open}
   if(bubble.visible)bubble.material.opacity=.45+Math.sin(S.t*5)*.1;
@@ -641,11 +703,14 @@ function frame(now){
       P.water.scale.z=reach;P.foam.position.z=reach;P.lip.position.z=reach+.02;P.lip.scale.y=.6+w*.6;FT.offset.x=S.t*.05;u.on=reach>2.05}
     if(u.mv==='crab'){o.position.x=u.cx+Math.sin(S.t*1.6+u.ph)*1.1;o.material=PM[Math.floor(S.t*6)%2?'crab2':'crab1']}
     if(u.mv==='gull'&&near&&ox-S.x<10){o.position.x-=3*dt;o.position.y=.95+Math.sin(S.t*6)*.08;o.material=PM[Math.floor(S.t*5)%2?'gull1':'gull2']}
+    if(u.mv==='squirrel'&&S.run&&ox-S.x<11){o.position.x-=2.3*dt;o.position.y=Math.abs(Math.sin(S.t*9))*.28;o.material=PM[Math.floor(S.t*9/Math.PI)%2?'squirrel2':'squirrel1']}
+    if(u.mv==='gust'){o.position.y=.62+Math.sin(S.t*3+ox)*.06;o.rotation.z=Math.sin(S.t*7)*.08;if(S.run&&ox-S.x<10)o.position.x-=1.4*dt}
     if(u.mv==='bike'&&S.run&&ox-S.x<16){o.position.x-=3*dt;if(!u.ring&&ox-front<9){u.ring=1;pop(texBell,ox,2.4,1.3)}}
     if(u.mv==='pigeon'){if(!u.fly&&ox-front<3.2){u.fly=1;u.kind='flags';u.x0=-.3;u.x1=.4;u.over=1.9;o.material=PM.pigeon2}
       if(u.fly){o.position.y=Math.min(.7,o.position.y+1.8*dt);o.position.x-=2*dt}}
     const hk2=u.mv&&u.mv!=='bike'?u.mv:hk;
-    if(dx<4.5&&dx>3&&!S.hint[hk2]){S.hint[hk2]=1;const ht={hen:texHen,tall:texDouble,long:texLong,deck:texUp,rock:texJump,flags:texDuck,gap:texCreek,bee:texBee,roll:texRoll,ball:texRoll,wave:texWave,crab:texJump,gull:texDuck,pigeon:texDuck}[hk2];if(ht)pop(ht,ox,2.4,1.3)}
+    if(dx<4.5&&dx>3&&!S.hint[hk2]){S.hint[hk2]=1;const ht=u.splash?{gap:texPuddle}:{hen:texHen,tall:texDouble,long:texLong,deck:texUp,rock:texJump,flags:texDuck,gap:texCreek,bee:texBee,roll:texRoll,ball:texRoll,wave:texWave,crab:texJump,gull:texDuck,pigeon:texDuck}[hk2];if(ht)pop(ht,ox,2.4,1.3)}
+    if(k==='ice'){if(!u.hit&&Math.abs(S.x+.3-ox)<.9&&S.y<.05){u.hit=1;S.slip=1.1;pop(texSlip,S.x+.8,1.9,1.1)}continue}
     if(S.power==='wing'&&S.y>.25)continue; // 날개로 날고 있으면 안 걸림
     if(k==='gap'&&!u.hit&&Math.abs(S.x-ox)<u.w&&S.y<.03){u.hit=1;for(let i=0;i<12;i++)mote(S.x+.3,.15,.2,{dust:1,life:.6,vx:(Math.random()-.5)*2,vy:1.5+Math.random()*2,s:.18,grow:1});
       if(shieldHit()){S.vy=8.5;S.jumps=1}else{lose(ox);S.vy=8.5;S.jumps=1}continue}
@@ -675,7 +740,7 @@ function frame(now){
     if(Math.floor(t0/.35)!==Math.floor(S.at/.35)&&S.at<3&&FINAL)pop(texHeart,S.x+.3+Math.random()*.6,1.3+Math.random()*.4,.9);
     if(S.at>(FINAL?3.4:.3)){const pc=S.got/TOTAL,st=1+(pc>=.5)+(pc>=.8); // 별: 도착 1 · 간식 50% 2 · 80% 3
       best[SN]=Math.max(best[SN]||0,st);try{localStorage.setItem('sodaTrot.stars',JSON.stringify(best))}catch(e){}
-      $('next').hidden=SN>=LAST;$('nextTxt').textContent=SN>=LAST?(SN+1)+'단계 '+NEXT_NAME[SN+1]+'은 준비 중이에요':'';
+      $('next').hidden=SN>=LAST;$('nextTxt').textContent=SN>=LAST?'소다의 여행 끝 · 끝까지 함께 달려줘서 고마워요':'';
       $('stars').innerHTML=[0,1,2].map(i=>'<i class="'+(i<st?'on':'')+'" style="animation-delay:'+(.45+i*.28)+'s">★</i>').join('');$('clearTxt').textContent='간식 '+S.got+' / '+TOTAL+'개';$('clear').hidden=false}}
   for(const m of petals){const u=m.userData;m.position.x+=(u.vx+Math.sin(S.t*u.sp+u.ph)*.25)*dt;m.position.y+=u.vy*dt;m.rotation.set(S.t*u.sp,S.t*u.sp*.7,u.ph);
     if(m.position.y<0||m.position.x<camX-12){m.position.set(camX+(Math.random()-.3)*22,4+Math.random()*2,-3+Math.random()*5)}}
