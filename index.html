@@ -175,7 +175,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </style>
 </head>
 <body>
-<header><h1>Soda Trot</h1><p id="sub">시험판 11 (지도 시작 화면)</p></header>
+<header><h1>Soda Trot</h1><p id="sub">시험판 12 (터치 보강)</p></header>
 <main>
   <div id="stage">
     <button id="pz" type="button">일시정지</button><button id="fs" type="button">전체화면</button><div id="pauseM" hidden><div class="card"><b>잠깐 쉬어요</b><div class="row"><button class="main" id="pResume" type="button">계속하기</button></div><div class="row"><button id="pRestart" type="button">이 단계 처음부터</button><button id="pEnd" type="button">도착 장면 바로 보기</button></div><small>단계 골라서 시험하기</small><div class="row" id="pStages"></div></div></div><button class="tbtn" id="tDuck" type="button">엎드리기</button><button class="tbtn" id="tJump" type="button">점프</button><div id="light"></div><div id="vig"></div><div id="touchHint"><div>왼쪽 꾹 누르기<br>엎드리기</div><div>오른쪽 탭<br>점프</div></div><div id="flash"></div><div id="hud"><span class="pill" id="treats">간식 0</span><span class="pill" id="dist">0%</span><span class="pill" id="power"></span></div>
@@ -574,6 +574,16 @@ const saved=window.claude?.hot?.data;if(saved&&typeof saved.treats==='number')S.
 window.claude?.hot?.snapshot?.(()=>({treats:S.treats}));
 const SPEED=C.speed,G=-22; // 1단계 5(12-18 예주: 4.2→5) · 2단계 5.5
 const $=id=>document.getElementById(id);
+// 12-18: 일부 폰 브라우저(앱 안 브라우저)가 포인터 신호를 안 넘겨서 터치 신호도 같이 받음
+let lastT=0,lastP=0;const viaTouch=e=>e.pointerType==='touch'&&Date.now()-lastT<700,pTouch=e=>{if(e.pointerType==='touch')lastP=Date.now()},tDup=()=>Date.now()-lastP<700;
+function press(el,down,up){let on=false;
+  const d=(e,x)=>{if(e.cancelable)e.preventDefault();e.stopPropagation();if(on)return;on=true;el.classList.add('on');down(x)};
+  const u=e=>{if(!on)return;on=false;el.classList.remove('on');if(up)up()};
+  el.addEventListener('touchstart',e=>{lastT=Date.now();if(tDup()){if(e.cancelable)e.preventDefault();e.stopPropagation();return}d(e,e.changedTouches[0].clientX)},{passive:false});
+  for(const ev of['touchend','touchcancel'])el.addEventListener(ev,e=>{lastT=Date.now();if(e.cancelable)e.preventDefault();if(!e.touches.length)u(e)},{passive:false});
+  el.addEventListener('pointerdown',e=>{if(viaTouch(e)){e.stopPropagation();return}pTouch(e);try{el.setPointerCapture(e.pointerId)}catch(x){}d(e,e.clientX)});
+  for(const ev of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{if(!viaTouch(e))u(e)});
+  el.addEventListener('click',e=>e.stopPropagation())}
 function jump(){if(S.paused||S.done||S.leap||S.end)return;if(!S.run){begin();return}if(S.power==='wing'){S.vy=Math.max(S.vy,5.4);S.slide=false;S.flap=.25;return}if(S.jumps<2){S.vy=S.jumps?7.4:8.2;S.jumps++;S.slide=false}else S.buf=.15}
 function begin(){S.run=true;$('start').style.display='none';const h=$('touchHint');h.classList.add('on');clearTimeout(begin.t);begin.t=setTimeout(()=>h.classList.remove('on'),2600)}
 
@@ -582,10 +592,7 @@ const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 function setFsLabel(){$('fs').textContent=(fsEl()||stage.classList.contains('full'))?'전체화면 끄기':'전체화면'}
 $('fs').addEventListener('pointerdown',e=>e.stopPropagation());
 // 화면 안 버튼(임시, 12-18 예주): 왼쪽 아래 엎드리기(누르고 있기) · 오른쪽 아래 점프
-for(const [id,down,up] of [['tJump',()=>jump(),null],['tDuck',()=>{if(!S.run&&!S.end&&!S.done){begin();return}slideOn()},()=>slideOff()]]){const b=$(id);
-  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.classList.add('on');try{b.setPointerCapture(e.pointerId)}catch(x){}down()});
-  for(const ev of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>{if(!b.classList.contains('on'))return;b.classList.remove('on');if(up)up()});
-  b.addEventListener('click',e=>e.stopPropagation())}
+press($('tJump'),()=>jump());press($('tDuck'),()=>{if(!S.run&&!S.end&&!S.done){begin();return}slideOn()},()=>slideOff());
 $('fs').addEventListener('click',async e=>{e.stopPropagation();
   if(fsEl()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
   if(stage.classList.contains('full')){stage.classList.remove('full');setFsLabel();return}
@@ -643,13 +650,17 @@ function restart(){for(const a of[props,items,obst])for(const o of a.splice(0))s
 $('again').addEventListener('click',e=>{e.stopPropagation();restart()});
 // 화면 좌우 나누기(12-18 예주 결정): 왼쪽 누르고 있기 = 엎드리기, 오른쪽 탭 = 점프. 손가락 떼면 일어남
 const duckers=new Set();
-R.domElement.addEventListener('pointerdown',e=>{e.preventDefault();if(!S.run&&!S.end&&!S.done){begin();return}
+function scrDown(x,id){if(!S.run&&!S.end&&!S.done){begin();return}
   const r=R.domElement.getBoundingClientRect();
-  if(e.clientX<r.left+r.width/2){duckers.add(e.pointerId);S.hold=true;slideOn();try{R.domElement.setPointerCapture(e.pointerId)}catch(x){}}else jump()});
-for(const ev of['pointerup','pointercancel','lostpointercapture'])R.domElement.addEventListener(ev,e=>{if(duckers.delete(e.pointerId)&&!duckers.size)slideOff()});
-$('jump').addEventListener('click',jump);
+  if(x<r.left+r.width/2){duckers.add(id);S.hold=true;slideOn()}else jump()}
+const scrUp=id=>{if(duckers.delete(id)&&!duckers.size)slideOff()};
+R.domElement.addEventListener('pointerdown',e=>{e.preventDefault();if(viaTouch(e))return;pTouch(e);scrDown(e.clientX,'p'+e.pointerId);try{R.domElement.setPointerCapture(e.pointerId)}catch(x){}});
+for(const ev of['pointerup','pointercancel','lostpointercapture'])R.domElement.addEventListener(ev,e=>{if(!viaTouch(e))scrUp('p'+e.pointerId)});
+R.domElement.addEventListener('touchstart',e=>{lastT=Date.now();e.preventDefault();if(tDup())return;for(const t of e.changedTouches)scrDown(t.clientX,'t'+t.identifier)},{passive:false});
+for(const ev of['touchend','touchcancel'])R.domElement.addEventListener(ev,e=>{lastT=Date.now();e.preventDefault();for(const t of e.changedTouches)scrUp('t'+t.identifier);if(!e.touches.length&&duckers.size){duckers.clear();slideOff()}},{passive:false});
+press($('jump'),()=>jump());
 const slideOn=()=>{if(S.paused)return;S.hold=true;if(S.run&&S.y<=(S.fl||0)+.01)S.slide=true},slideOff=()=>{S.hold=false;S.slide=false}; // 누르고 있는 동안 착지하면 바로 엎드림
-$('slide').addEventListener('pointerdown',slideOn);for(const ev of['pointerup','pointerleave','pointercancel'])$('slide').addEventListener(ev,slideOff);
+press($('slide'),slideOn,slideOff);
 addEventListener('keydown',e=>{if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat)jump()}if(['ArrowDown','KeyS'].includes(e.code)){e.preventDefault();slideOn()}});
 addEventListener('keyup',e=>{if(['ArrowDown','KeyS'].includes(e.code))slideOff()});
 
