@@ -245,10 +245,16 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 .mScroll::before{content:"";position:absolute;left:0;right:0;top:-1px;height:14%;background:linear-gradient(#e4eef0,#e4eef000);pointer-events:none;z-index:0}
 #stages{z-index:1}
+
+/* 12-21 하단 이어지게 (예주: 지도와 카드 사이가 끊겨 보임) → 지도를 화면 끝까지, 카드는 지도 위에 띄움 */
+.mWrap{position:absolute!important;inset:0;z-index:1}
+#map>.mCard{position:absolute!important;left:0;right:0;bottom:0;z-index:3}
+.mWrap::after{content:"";display:block;width:var(--mw,100%);height:var(--cardH,0px);background:#6f7b46}
+.mScroll::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:8%;background:linear-gradient(#6f7b4600,#6f7b46);pointer-events:none}
 </style>
 </head>
 <body>
-<header><h1>Soda Trot</h1><p id="sub">시험판 14 (그림 지도)</p></header>
+<header><h1>Soda Trot</h1><p id="sub">시험판 15 (지도 하단 이어짐)</p></header>
 <main>
   <div id="stage">
     <button id="pz" type="button">일시정지</button><button id="fs" type="button">전체화면</button><div id="pauseM" hidden><div class="card"><b>잠깐 쉬어요</b><div class="row"><button class="main" id="pResume" type="button">계속하기</button></div><div class="row"><button id="pRestart" type="button">이 단계 처음부터</button><button id="pEnd" type="button">도착 장면 바로 보기</button></div><small>단계 골라서 시험하기</small><div class="row" id="pStages"></div></div></div><button class="tbtn" id="tDuck" type="button">엎드리기</button><button class="tbtn" id="tJump" type="button">점프</button><div id="light"></div><div id="vig"></div><div id="touchHint"><div>왼쪽 꾹 누르기<br>엎드리기</div><div>오른쪽 탭<br>점프</div></div><div id="flash"></div><div id="hud"><span class="pill" id="treats">간식 0</span><span class="pill" id="dist">0%</span><span class="pill" id="power"></span></div>
@@ -690,7 +696,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause(true)
 // 지도: 길 위의 단계 동그라미 10개. 누르면 아래 카드에 정보, 「출발!」로 시작
 const MP=[[9.6,27.2],[30.9,33.4],[49.4,23.8],[64.6,25.7],[61.6,58.4],[12.3,70.5],[31.6,75.3],[54.0,77.3],[71.9,76.3],[88.6,74.2]]; // 12-21 그림 지도(art/ui/map.webp) 디딤돌 위치 %
 const MAP_AR=2400/1021;
-function mapFit(){const w=$('mWrap'),sc=$('mScroll');if(!w)return;const W=w.clientWidth,H=w.clientHeight;let mw=Math.max(W,H*MAP_AR);sc.style.width=mw+'px';sc.style.height=(mw/MAP_AR)+'px'}
+function mapFit(){const w=$('mWrap'),sc=$('mScroll');if(!w)return;const W=w.clientWidth,H=w.clientHeight;let mw=Math.max(W,H*MAP_AR);sc.style.width=mw+'px';sc.style.height=(mw/MAP_AR)+'px';const c=document.querySelector('#map>.mCard');w.style.setProperty('--mw',mw+'px');w.style.setProperty('--cardH',(c?c.offsetHeight+12:0)+'px')}
 addEventListener('resize',()=>{mapFit()});
 let mSel=SN,mOpen={};
 function mPick(n){mSel=n;const c=CFG[n],ok=mOpen[n];$('mNum').textContent=n;$('mThumb').style.backgroundImage='url(art/s'+n+'/backdrop.webp)';
@@ -708,7 +714,7 @@ function drawStages(){let open=TEST;try{open=open||localStorage.getItem('sodaTro
     b.addEventListener('click',e=>{e.stopPropagation();if(mSel===n&&ok){n===SN?begin():go(n)}else mPick(n)});el.appendChild(b)}
   const m=document.createElement('div');m.className='mSoda';m.style.left=MP[SN-1][0]+'%';m.style.top='calc('+MP[SN-1][1]+'% + clamp(4px,1.6cqh,8px))';el.appendChild(m);
   $('mTot').textContent=tot+' / '+LAST*3;mPick(mSel);
-  requestAnimationFrame(()=>{mapFit();const w=$('mWrap');w.scrollLeft=w.scrollWidth*MP[SN-1][0]/100-w.clientWidth/2;w.scrollTop=$('mScroll').offsetTop+$('mScroll').offsetHeight*MP[SN-1][1]/100-w.clientHeight*.6})}
+  requestAnimationFrame(()=>{mapFit();const w=$('mWrap');w.scrollLeft=w.scrollWidth*MP[SN-1][0]/100-w.clientWidth/2;w.scrollTop=$('mScroll').offsetTop+$('mScroll').offsetHeight*MP[SN-1][1]/100-(w.clientHeight-(document.querySelector('#map>.mCard')?.offsetHeight||0))*.55})}
 $('mGo').addEventListener('click',e=>{e.stopPropagation();if(!mOpen[mSel])return;mSel===SN?begin():go(mSel)});
 drawStages();
 $('startTxt').innerHTML='<i class="pcOnly" style="font-style:normal">폰: 오른쪽 탭 점프 · 왼쪽 꾹 엎드리기 · PC: 스페이스 점프 · ↓ 엎드리기</i>';
