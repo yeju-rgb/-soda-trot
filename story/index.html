@@ -6,12 +6,13 @@
 <title>Soda Trot</title>
 <meta name="description" content="닥스훈트 소다가 언니를 찾아 달리는 3D 힐링 러너 — 제작기">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Unbounded:wght@300;500&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--bg:#efe7dc;--ink:#3b2d24;--soft:#8a7867;--line:#3b2d2433;--accent:#e8552f}
+:root{--bg:#f6f6f4;--ink:#141414;--soft:#8c8c8c;--line:#14141422;--accent:#141414}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:15px/1.7 "Gowun Dodum",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{font:15px/1.7 Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 #gl{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;display:block}
 #track{height:1100vh}
 .mono{font:500 11px/1.4 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
@@ -20,12 +21,12 @@ body{font:15px/1.7 "Gowun Dodum",system-ui,sans-serif;-webkit-font-smoothing:ant
 .hud{position:fixed;z-index:5;pointer-events:none}
 .hud a,.hud button{pointer-events:auto}
 #tl{left:28px;top:24px;display:flex;flex-direction:column;gap:6px}
-#tl b{font:500 14px Unbounded,sans-serif;letter-spacing:.12em}
+#tl b{font:600 14px Pretendard,sans-serif;letter-spacing:.02em}
 #tr{right:28px;top:24px;display:flex;gap:10px}
-.chip{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:6px 12px;background:#efe7dc99;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.chip{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:6px 12px;background:#f6f6f4b3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .chip.fill{background:var(--ink);color:var(--bg)}
 #bl{left:28px;bottom:26px;display:flex;align-items:center;gap:14px}
-#chNo{font:300 44px/1 Unbounded,sans-serif}
+#chNo{font:500 28px/1 Pretendard,sans-serif;letter-spacing:-.02em}
 #chName{display:block}
 #chOf{color:var(--soft)}
 #bar{position:fixed;right:28px;top:50%;transform:translateY(-50%);width:1px;height:34vh;background:var(--line);z-index:5}
@@ -36,29 +37,29 @@ body{font:15px/1.7 "Gowun Dodum",system-ui,sans-serif;-webkit-font-smoothing:ant
 /* 장 글 */
 .copy{position:fixed;z-index:4;left:28px;top:50%;transform:translateY(-50%);width:min(380px,40vw);opacity:0;transition:opacity .6s,transform .6s;pointer-events:none}
 .copy.on{opacity:1;pointer-events:auto}
-.copy .k{color:var(--accent);margin-bottom:10px}
-.copy h2{font:300 clamp(26px,3vw,38px)/1.2 Unbounded,"Gowun Dodum",sans-serif;margin:0 0 14px;letter-spacing:-.01em}
-.copy h2 .ko{display:block;font:clamp(20px,2.2vw,26px)/1.35 "Gowun Dodum",sans-serif;margin-top:8px}
-.copy p{margin:0;color:#5b4a3e}
+.copy .k{color:var(--soft);margin-bottom:10px}
+.copy h2{font:600 clamp(22px,2.2vw,28px)/1.35 Pretendard,sans-serif;margin:0 0 12px;letter-spacing:-.02em}
+.copy h2 .ko{display:none}
+.copy p{margin:0;color:#555}
 .copy ul{list-style:none;padding:0;margin:14px 0 0;border-top:1px solid var(--line)}
 .copy li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
 .copy li span:first-child{color:var(--soft)}
 
 #hero{position:fixed;z-index:4;left:0;right:0;bottom:12vh;text-align:center;pointer-events:none;transition:opacity .6s}
-#hero h1{margin:0;font:300 clamp(44px,9vw,128px)/1 Unbounded,sans-serif;letter-spacing:.06em}
-#hero p{margin:14px 0 0;font-size:16px}
+#hero h1{margin:0;font:600 clamp(36px,6vw,76px)/1 Pretendard,sans-serif;letter-spacing:-.03em}
+#hero p{margin:12px 0 0;font-size:15px;color:#555}
 #hero .mono{margin-top:22px;color:var(--soft)}
 #hero .mono i{display:inline-block;animation:bob 1.6s ease-in-out infinite;font-style:normal}
 @keyframes bob{50%{transform:translateY(5px)}}
 
 #stageTag{position:fixed;z-index:4;right:70px;bottom:26px;text-align:right;opacity:0;transition:opacity .4s}
 #stageTag.on{opacity:1}
-#stageTag b{display:block;font:300 34px/1 Unbounded,sans-serif}
-#stageTag span{font-size:18px}
+#stageTag b{display:block;font:600 22px/1.2 Pretendard,sans-serif;letter-spacing:-.02em;text-transform:none}
+
 
 #end{position:fixed;z-index:6;left:50%;bottom:12vh;transform:translateX(-50%);text-align:center;opacity:0;pointer-events:none;transition:opacity .6s;width:min(560px,90vw)}
 #end.on{opacity:1;pointer-events:auto}
-#end h2{font:300 clamp(30px,5vw,56px)/1.1 Unbounded,sans-serif;margin:0}
+#end h2{font:600 clamp(24px,3vw,34px)/1.3 Pretendard,sans-serif;margin:0;letter-spacing:-.02em}
 #end p{margin:10px 0 22px}
 #end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 #end .chip{font-size:12px;padding:12px 20px}
@@ -68,18 +69,18 @@ body{font:15px/1.7 "Gowun Dodum",system-ui,sans-serif;-webkit-font-smoothing:ant
 .lab.on{opacity:1}
 .lab .dot{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
 .lab .ln{position:absolute;left:0;top:0;height:1px;width:56px;background:var(--ink);transform-origin:0 0;transform:rotate(-28deg)}
-.lab .tx{position:absolute;left:49px;top:-38px;padding:4px 8px;background:#efe7ddcc;border:1px solid var(--ink)}
+.lab .tx{position:absolute;left:49px;top:-38px;padding:4px 8px;background:#f6f6f4e6;border:1px solid var(--ink)}
 
 /* 로딩 */
 #load{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;transition:opacity .8s}
 #load.off{opacity:0;pointer-events:none}
 #load div{text-align:center}
-#load b{display:block;font:300 64px/1 Unbounded,sans-serif;margin-bottom:10px}
-#grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#load b{display:block;font:500 40px/1 Pretendard,sans-serif;margin-bottom:10px;letter-spacing:-.02em}
+#grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 @media(max-width:760px){
   #tl{left:16px;top:16px}#tr{right:16px;top:16px}#bl{left:16px;bottom:18px}#bar{display:none}
-  .copy{left:16px;right:16px;width:auto;top:auto;bottom:86px;transform:none;background:#efe7ddd9;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 16px;border:1px solid var(--line)}
+  .copy{left:16px;right:16px;width:auto;top:auto;bottom:86px;transform:none;background:#f6f6f4e6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 16px;border:1px solid var(--line)}
   .copy h2{font-size:22px;margin-bottom:8px}.copy h2 .ko{font-size:18px}.copy p{font-size:14px}.copy ul{display:none}
   #stageTag{right:16px;bottom:auto;top:64px}#stageTag b{font-size:24px}
   #chNo{font-size:32px}
@@ -93,32 +94,32 @@ body{font:15px/1.7 "Gowun Dodum",system-ui,sans-serif;-webkit-font-smoothing:ant
 
 <div id="load"><div><b id="pct">0</b><span class="mono">Loading soda</span></div></div>
 
-<div class="hud" id="tl"><b>SODA TROT</b><span class="mono" style="color:var(--soft)">3D healing runner · 2026</span></div>
-<div class="hud" id="tr"><a class="chip" href="process.html">제작 과정 자세히</a><a class="chip fill" href="../">Play ↗</a></div>
+<div class="hud" id="tl"><b>SODA TROT</b><span class="mono" style="color:var(--soft)">3D runner · 2026</span></div>
+<div class="hud" id="tr"><a class="chip" href="process.html">제작 과정 자세히</a><a class="chip fill" href="../">게임 하기</a></div>
 <div class="hud" id="bl"><span id="chNo">00</span><span class="mono"><span id="chName">Intro</span><span id="chOf">/ 06</span></span></div>
 <div id="bar" class="mono"><i></i></div>
 
 <div id="hero">
   <h1>SODA TROT</h1>
-  <p>닥스훈트 소다가 언니를 찾아 달리는 3D 힐링 러너</p>
-  <div class="mono">scroll <i>↓</i></div>
+  <p>닥스훈트 소다가 주인공인 3D 러너 게임</p>
+  <div class="mono">Scroll</div>
 </div>
 
-<section class="copy" data-ch="1"><div class="mono k">01 — Story</div><h2>Follow the scent<span class="ko">냄새를 따라 혼자 떠나는 여행</span></h2><p>언니가 보이지 않자 소다는 냄새를 따라 길을 나섭니다. 단계 끝마다 언니 물건에서 냄새를 찾고 귀를 쫑긋, 마지막 집 앞에서 언니를 만납니다.</p><ul class="mono"><li><span>Motion</span><span>sniff → perk</span></li><li><span>Items</span><span>모자 · 샌들 · 목도리 · 귤</span></li></ul></section>
-<section class="copy" data-ch="2"><div class="mono k">02 — Character</div><h2>Real Soda, game Soda<span class="ko">진짜 소다에서 게임 소다로</span></h2><p>소다 사진 8장으로 그림체 시안 5가지를 뽑고, 3D로 옮기기 좋고 표정이 가장 잘 사는 핸드페인팅 3D를 골랐습니다.</p><ul class="mono"><li><span>Photos</span><span>8</span></li><li><span>Style drafts</span><span>5 → #2</span></li><li><span>Turnaround</span><span>4 views</span></li></ul></section>
-<section class="copy" data-ch="3"><div class="mono k">03 — Rig &amp; Motion</div><h2>Four legs, by hand<span class="ko">네 발 뼈대를 직접</span></h2><p>자동 뼈대는 사람용이라 개에 맞지 않았습니다. 블렌더에서 척추·목·귀·꼬리·네 다리 뼈대를 직접 짜고, 파이썬으로 동작 9개를 만들었습니다.</p><ul class="mono"><li><span>Bones</span><span>custom quadruped</span></li><li><span>Clips</span><span>run · jump · slide · sniff · perk · hug …</span></li></ul></section>
-<section class="copy" data-ch="4"><div class="mono k">04 — World</div><h2>Ten places<span class="ko">소다가 좋아했던 10곳</span></h2><p>실제로 산책하던 곳들을 봄에서 겨울, 그리고 집 앞까지 이었습니다. 단계마다 그곳에 맞는 장애물이 나옵니다.</p></section>
-<section class="copy" data-ch="5"><div class="mono k">05 — Play</div><h2>Jump. Duck. Relax.<span class="ko">점프와 엎드리기만</span></h2><p>소다는 자동으로 달립니다. 부딪혀도 끝나지 않고 간식 3개만 흘립니다. 간식을 지킬수록 별이 늘어납니다.</p><ul class="mono"><li><span>Stars</span><span>arrive · 50% · 80%</span></li><li><span>Items</span><span>wings · bubble · magnet</span></li><li><span>Phone</span><span>left hold · right tap</span></li></ul></section>
+<section class="copy" data-ch="1"><div class="mono k">01 — Story</div><h2>냄새를 따라가는 여행</h2><p>소다가 언니의 냄새를 따라 길을 나섭니다. 단계가 끝날 때마다 언니의 물건을 찾고, 마지막 단계에서 언니를 만납니다.</p><ul class="mono"><li><span>Motion</span><span>sniff → perk</span></li><li><span>Stages</span><span>10</span></li></ul></section>
+<section class="copy" data-ch="2"><div class="mono k">02 — Character</div><h2>사진에서 캐릭터로</h2><p>소다 사진 8장으로 그림체 시안 5가지를 만들고, 3D로 옮기기 좋은 2번을 골랐습니다.</p><ul class="mono"><li><span>Photos</span><span>8</span></li><li><span>Style drafts</span><span>5 → #2</span></li><li><span>Turnaround</span><span>4 views</span></li></ul></section>
+<section class="copy" data-ch="3"><div class="mono k">03 — Rig &amp; Motion</div><h2>네 발 뼈대와 동작</h2><p>자동 뼈대는 사람용이라 개에 맞지 않았습니다. 블렌더에서 척추·목·귀·꼬리·네 다리 뼈대를 직접 짜고, 파이썬으로 동작 9개를 만들었습니다.</p><ul class="mono"><li><span>Rig</span><span>Blender · Python</span></li><li><span>Clips</span><span>9</span></li></ul></section>
+<section class="copy" data-ch="4"><div class="mono k">04 — World</div><h2>소다가 다니던 10곳</h2><p>실제로 산책하던 곳을 봄부터 겨울 순서로 배치했습니다. 단계마다 장소에 맞는 장애물이 나옵니다.</p></section>
+<section class="copy" data-ch="5"><div class="mono k">05 — Play</div><h2>점프와 엎드리기</h2><p>소다는 자동으로 달리고, 조작은 점프와 엎드리기 두 가지입니다. 부딪히면 간식 3개를 잃지만 게임은 계속됩니다.</p><ul class="mono"><li><span>Stars</span><span>arrive · 50% · 80%</span></li><li><span>Items</span><span>wings · bubble · magnet</span></li><li><span>Phone</span><span>left hold · right tap</span></li></ul></section>
 
 <div id="stageTag" class="mono"><span id="sNo">Stage 01</span><b id="sName">동네하천길</b></div>
 
-<div id="end"><div class="mono" style="color:var(--accent);margin-bottom:12px">06 — Home</div><h2>Welcome home</h2><p>집 앞에서 언니 품에 안기며 여행이 끝납니다.</p><div class="row"><a class="chip fill" href="../">Play Soda Trot ↗</a><a class="chip" href="process.html">제작 과정 자세히</a></div></div>
+<div id="end"><div class="mono" style="color:var(--soft);margin-bottom:12px">06 — Home</div><h2>집 앞에서 끝나는 여행</h2><p>마지막 단계에서 소다는 언니를 만납니다.</p><div class="row"><a class="chip fill" href="../">게임 하기</a><a class="chip" href="process.html">제작 과정 자세히</a></div></div>
 
-<div class="lab" id="lab0"><i class="dot"></i><i class="ln"></i><span class="tx mono">Soda · dachshund</span></div>
-<div class="lab" id="lab1"><i class="dot"></i><i class="ln"></i><span class="tx mono">Harness · mint</span></div>
+<div class="lab" id="lab0"><i class="dot"></i><i class="ln"></i><span class="tx mono">Soda</span></div>
+<div class="lab" id="lab1"><i class="dot"></i><i class="ln"></i><span class="tx mono">Harness</span></div>
 <div class="lab" id="lab2"><i class="dot"></i><i class="ln"></i><span class="tx mono">Sniff → perk</span></div>
-<div class="lab" id="lab3"><i class="dot"></i><i class="ln"></i><span class="tx mono">Style #2 · selected</span></div>
-<div class="lab" id="lab4"><i class="dot"></i><i class="ln"></i><span class="tx mono">Rig · custom 4-leg</span></div>
+<div class="lab" id="lab3"><i class="dot"></i><i class="ln"></i><span class="tx mono">Draft 02</span></div>
+<div class="lab" id="lab4"><i class="dot"></i><i class="ln"></i><span class="tx mono">Rig</span></div>
 <div class="lab" id="lab5"><i class="dot"></i><i class="ln"></i><span class="tx mono">Clips × 9</span></div>
 
 <div id="track"></div>
@@ -136,36 +137,36 @@ const bar=$('bar');CH.slice(1).forEach((c,i)=>{const s=document.createElement('s
 // ── 장면
 const R=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true});
 R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-const BG=new THREE.Color('#efe7dc');
+const BG=new THREE.Color('#f6f6f4');
 const scene=new THREE.Scene();scene.background=BG.clone();scene.fog=new THREE.Fog(BG.clone(),7,22);
 const cam=new THREE.PerspectiveCamera(32,1,.05,100);
-scene.add(new THREE.HemisphereLight('#fff6ea','#a88a72',.85));
-const sun=new THREE.DirectionalLight('#fff0dc',.9);sun.position.set(3,6,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+scene.add(new THREE.HemisphereLight('#ffffff','#b8b8b8',.9));
+const sun=new THREE.DirectionalLight('#ffffff',.85);sun.position.set(3,6,4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-3,right:3,top:3,bottom:-3});scene.add(sun);
 const TL=new THREE.TextureLoader();let need=1,got=0;
 const tex=(u,cb)=>{need++;return TL.load(u,t=>{t.encoding=THREE.sRGBEncoding;got++;cb&&cb(t)},undefined,()=>got++)};
 
 // 받침(섬)
 const island=new THREE.Group();scene.add(island);
-const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.75,.18,64),new THREE.MeshStandardMaterial({color:'#e2d3c0',roughness:.95}));disc.position.y=-.09;disc.receiveShadow=true;island.add(disc);
-const dTop=new THREE.Mesh(new THREE.CircleGeometry(1.68,64),new THREE.MeshStandardMaterial({map:tex('../art/s1/ground.webp'),roughness:1}));dTop.rotation.x=-Math.PI/2;dTop.position.y=.002;dTop.receiveShadow=true;island.add(dTop);
-const ring=new THREE.Mesh(new THREE.RingGeometry(2.05,2.06,128),new THREE.MeshBasicMaterial({color:'#3b2d24',transparent:true,opacity:.35}));ring.rotation.x=-Math.PI/2;ring.position.y=-.17;island.add(ring);
+const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.75,.18,64),new THREE.MeshStandardMaterial({color:'#ececea',roughness:.95}));disc.position.y=-.09;disc.receiveShadow=true;island.add(disc);
+const dTop=new THREE.Mesh(new THREE.CircleGeometry(1.68,64),new THREE.MeshStandardMaterial({color:'#fbfbfa',roughness:1}));dTop.rotation.x=-Math.PI/2;dTop.position.y=.002;dTop.receiveShadow=true;island.add(dTop);
+const ring=new THREE.Mesh(new THREE.RingGeometry(2.05,2.06,128),new THREE.MeshBasicMaterial({color:'#141414',transparent:true,opacity:.2}));ring.rotation.x=-Math.PI/2;ring.position.y=-.17;island.add(ring);
 
 // 소다
 const soda=new THREE.Group();scene.add(soda);let mixer=null,acts={},cur=null,meshes=[],skel=null;
 function play(n,f=.3){const a=acts[n];if(!a||cur===a)return;a.reset().play();if(cur)cur.crossFadeTo(a,f,false);cur=a}
-const wire=new THREE.MeshBasicMaterial({color:'#3b2d24',wireframe:true,transparent:true,opacity:.55,skinning:true});
+const wire=new THREE.MeshBasicMaterial({color:'#141414',wireframe:true,transparent:true,opacity:.35,skinning:true});
 try{const bin=Uint8Array.from(atob(window.SODA_GLB||''),c=>c.charCodeAt(0)).buffer;
   new THREE.GLTFLoader().parse(bin,'',g=>{const m=g.scene;m.rotation.y=Math.PI/2;m.scale.setScalar(.9);
     m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false;o.userData.mat=o.material;meshes.push(o)}});
     soda.add(m);mixer=new THREE.AnimationMixer(m);for(const c of g.animations)acts[c.name]=mixer.clipAction(c);
     for(const n of['Perk','Jump'])if(acts[n]){acts[n].setLoop(THREE.LoopOnce);acts[n].clampWhenFinished=true}
-    skel=new THREE.SkeletonHelper(m);skel.material.linewidth=2;skel.material.color.set('#e8552f');skel.material.depthTest=false;skel.visible=false;scene.add(skel);
+    skel=new THREE.SkeletonHelper(m);skel.material.linewidth=2;skel.material.color.set('#9a9a9a');skel.material.depthTest=false;skel.visible=false;scene.add(skel);
     play('Idle',0);got++},e=>{console.warn(e);got++})}catch(e){console.warn(e);got++}
 
 // 떠 있는 카드(그림)
 function card(u,w,h){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex(u),transparent:true,opacity:0,side:THREE.DoubleSide,fog:false}));
-  const f=new THREE.Mesh(new THREE.PlaneGeometry(w+.06,h+.06),new THREE.MeshBasicMaterial({color:'#fffaf2',transparent:true,opacity:0,side:THREE.DoubleSide,fog:false}));f.position.z=-.004;m.add(f);m.userData.f=f;scene.add(m);return m}
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(w+.06,h+.06),new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:0,side:THREE.DoubleSide,fog:false}));f.position.z=-.004;m.add(f);m.userData.f=f;scene.add(m);return m}
 const setOp=(m,o)=>{m.material.opacity=o;m.userData.f.material.opacity=o;m.visible=o>.01};
 const drafts=[1,2,3,4,5].map(i=>card('img/draft'+i+'.webp',.9,.9));
 const photos=[card('img/photo1.webp',.75,1),card('img/photo2.webp',.75,1)];
@@ -192,9 +193,9 @@ const labs=[0,1,2,3,4,5].map(i=>$('lab'+i)),lAnch=[V(.55,.62,0),V(-.1,.48,.15),V
 const tmp=V(),bgTo=new THREE.Color(),clock=new THREE.Clock();let lastCh=-1,offX=0;
 
 function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta()),T=clock.elapsedTime;
-  prog+=(target-prog)*Math.min(1,dt*5);const p=prog,isM=innerWidth<760&&innerHeight>innerWidth;
+  const moving=Math.abs(target-prog)>.0006;prog+=(target-prog)*Math.min(1,dt*5);const p=prog,isM=innerWidth<760&&innerHeight>innerWidth;
   let ci=CH.findIndex(c=>p>=c.a&&p<c.b);if(ci<0)ci=CH.length-1;const c=CH[ci],t=seg(p,c);
-  bgTo.set('#efe7dc');let wireOn=false,runOn=false,anim='Idle';
+  bgTo.set('#f6f6f4');let wireOn=false,runOn=false,anim='Idle';
   soda.rotation.y=0;soda.position.set(0,0,0);
   // 기본: 모두 숨김
   drafts.forEach(m=>setOp(m,0));photos.forEach(m=>setOp(m,0));setOp(turn,0);playCards.forEach(m=>setOp(m,0));setOp(ending,0);panels.forEach(m=>setOp(m,0));
@@ -206,7 +207,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
     {const ang=a+Math.PI;turn.position.set(Math.sin(ang)*2.6,2.05,Math.cos(ang)*2.6);turn.lookAt(wP);setOp(turn,cl((t-.6)/.12)*fade(t,.1,.1))}}
   if(ci===3){const e=ease(t);wP.set(-2.6+e*5,1.1+Math.sin(t*3)*.15,3.1-e*.6);wT.set(0,.5,0);wireOn=true;anim=['Run','Jump','Slide','SniffWalk','Run'][Math.min(4,Math.floor(t*5))]}
   if(ci===4){runOn=true;anim='Run';const k=t*10,si=Math.min(9,Math.floor(k));
-    wP.set(.9,1.0,5.3);wT.set(isM?.35:.9,isM?1.05:.85,0);bgTo.set(STAGES[si][1]).lerp(new THREE.Color('#efe7dc'),.35);
+    wP.set(.9,1.0,5.3);wT.set(isM?.35:.9,isM?1.05:.85,0);bgTo.set(STAGES[si][1]).lerp(new THREE.Color('#f6f6f4'),.82);
     panels.forEach((m,i)=>{const d=i-k+.5;m.position.set(d*6,1.55,-2.6);m.lookAt(m.position.x,1.55,10);setOp(m,cl(1-Math.abs(d)/1.1)*fade(t,.03,.03))});
     $('sNo').textContent='Stage '+String(si+1).padStart(2,'0');$('sName').textContent=STAGES[si][0];runG.material.map&&(runG.material.map.offset.x=-k*1.6)}
   if(ci===5){const a=t*.8;wP.set(Math.sin(a)*1.5,1.6,5.4);wT.set(0,.9,0);
@@ -223,7 +224,8 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
   island.visible=!runOn;island.position.copy(soda.position);runG.material.opacity+=((runOn?1:0)-runG.material.opacity)*Math.min(1,dt*4);runG.visible=runG.material.opacity>.02;
   // 와이어(뼈대 장)
   for(const m of meshes)m.material=wireOn?wire:m.userData.mat;if(skel)skel.visible=wireOn;
-  // 동작
+  // 동작 (12-21 예주: 스크롤 멈추면 소다도 멈춤)
+  if((ci===4||ci===5)&&!moving)anim='Idle';
   if(mixer){if(anim==='Jump'&&cur===acts.Jump&&!cur.isRunning())cur.reset().play();play(anim);mixer.update(dt)}
   // 글·HUD
   if(ci!==lastCh){lastCh=ci;document.querySelectorAll('.copy').forEach(s=>s.classList.toggle('on',+s.dataset.ch===ci));
