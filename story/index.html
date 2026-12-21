@@ -201,10 +201,14 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
   drafts.forEach(m=>setOp(m,0));photos.forEach(m=>setOp(m,0));setOp(turn,0);playCards.forEach(m=>setOp(m,0));setOp(ending,0);panels.forEach(m=>setOp(m,0));
   if(ci===0){const a=.6+T*.12+t*1.2;wP.set(Math.sin(a)*4.6,1.25-t*.3,Math.cos(a)*4.6);wT.set(0,.45,0)}
   if(ci===1){const e=ease(t);wP.set(2.4-e*.5,.62+e*.1,2.3-e*.3);wT.set(.35,.36,0);anim=t<.55?'Sniff':'Perk'}
-  if(ci===2){const a=-.3+t*1.6;wP.set(Math.sin(a)*5,1.5,Math.cos(a)*5);wT.set(0,.7,0);
-    drafts.forEach((m,i)=>{const ang=a+Math.PI+(i-2)*.42;m.position.set(Math.sin(ang)*2.3,1.0+Math.sin(T*.8+i)*.05,Math.cos(ang)*2.3);m.lookAt(wP);setOp(m,fade(t,.15,.35)*(i===1?1:.85));m.scale.setScalar(i===1?1.25:1)});
-    photos.forEach((m,i)=>{const ang=a+Math.PI+(i?.5:-.5);m.position.set(Math.sin(ang)*3.2,2.0,Math.cos(ang)*3.2);m.lookAt(wP);setOp(m,fade(t,.1,.45)*.95*(t<.55?1:0))});
-    {const ang=a+Math.PI;turn.position.set(Math.sin(ang)*2.6,2.05,Math.cos(ang)*2.6);turn.lookAt(wP);setOp(turn,cl((t-.6)/.12)*fade(t,.1,.1))}}
+  if(ci===2){const a=-.3+t*.5;wP.set(Math.sin(a)*5,1.35,Math.cos(a)*5);wT.set(0,.95,0);
+    // 사진 → 시안 5장 → 4방향 그림을 한 줄씩 차례로, 소다 머리 위에 카메라를 향해 가지런히 (12-21 예주: 배치 다시)
+    const rt=tmp.set(1,0,0).applyQuaternion(cam.quaternion).setY(0).normalize(),bk=V(camP.x,0,camP.z).normalize().multiplyScalar(-.9),k=isM?.62:.8,Y=isM?1.75:1.66;
+    const xo=isM?0:-.75,put=(m,x,y,sc,op)=>{m.position.set(bk.x+rt.x*(x*k+xo),y,bk.z+rt.z*(x*k+xo));m.scale.setScalar(sc*k);m.lookAt(camP.x,y,camP.z);setOp(m,op)};
+    const ph=fade(cl(t/.34),.25,.25),dr=fade(cl((t-.34)/.36),.18,.18),tu=fade(cl((t-.72)/.28),.25,.05);
+    photos.forEach((m,i)=>put(m,(i-.5)*.95,Y+.05,1,ph*.97));
+    drafts.forEach((m,i)=>put(m,(i-2)*1.02,Y,i===1?1.12:.98,dr*(i===1?1:.9)));
+    put(turn,0,Y,1.2,tu)}
   if(ci===3){const e=ease(t);wP.set(-2.6+e*5,1.1+Math.sin(t*3)*.15,3.1-e*.6);wT.set(0,.5,0);wireOn=true;anim=['Run','Jump','Slide','SniffWalk','Run'][Math.min(4,Math.floor(t*5))]}
   if(ci===4){runOn=true;anim='Run';const k=t*10,si=Math.min(9,Math.floor(k));
     wP.set(.9,1.0,5.3);wT.set(isM?.35:.9,isM?1.05:.85,0);bgTo.set(STAGES[si][1]).lerp(new THREE.Color('#f6f6f4'),.82);
@@ -234,7 +238,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
     $('stageTag').classList.toggle('on',ci===4);$('end').classList.toggle('on',ci===6)}
   $('hero').style.opacity=ci===0?1-cl(t*2.2):0;bar.querySelector('i').style.height=(p*100)+'%';
   // 라벨
-  const showL=[ci===0,ci===0,ci===1&&t>.15,ci===2&&t>.25&&t<.85,ci===3,ci===3&&t>.3];
+  const showL=[ci===0,ci===0,ci===1&&t>.15,ci===2&&t>.4&&t<.66,ci===3,ci===3&&t>.3];
   labs.forEach((l,i)=>{l.classList.toggle('on',showL[i]);if(!showL[i])return;
     if(i===3&&drafts[1].visible)tmp.copy(drafts[1].position);else tmp.copy(lAnch[i]);tmp.project(cam);
     l.style.transform='translate('+((tmp.x+1)/2*innerWidth)+'px,'+((1-tmp.y)/2*innerHeight)+'px)'});
