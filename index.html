@@ -254,7 +254,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </style>
 </head>
 <body>
-<header><h1>Soda Trot</h1><p id="sub">시험판 15 (지도 하단 이어짐)</p></header>
+<header><h1>Soda Trot</h1><p id="sub">시험판 16 (보호막 원형)</p></header>
 <main>
   <div id="stage">
     <button id="pz" type="button">일시정지</button><button id="fs" type="button">전체화면</button><div id="pauseM" hidden><div class="card"><b>잠깐 쉬어요</b><div class="row"><button class="main" id="pResume" type="button">계속하기</button></div><div class="row"><button id="pRestart" type="button">이 단계 처음부터</button><button id="pEnd" type="button">도착 장면 바로 보기</button></div><small>단계 골라서 시험하기</small><div class="row" id="pStages"></div></div></div><button class="tbtn" id="tDuck" type="button">엎드리기</button><button class="tbtn" id="tJump" type="button">점프</button><div id="light"></div><div id="vig"></div><div id="touchHint"><div>왼쪽 꾹 누르기<br>엎드리기</div><div>오른쪽 탭<br>점프</div></div><div id="flash"></div><div id="hud"><span class="pill" id="treats">간식 0</span><span class="pill" id="dist">0%</span><span class="pill" id="power"></span></div>
@@ -755,7 +755,17 @@ function lose(ox){if(S.inv>0)return;S.inv=1.1;const n=Math.min(3,S.got);S.got-=n
 function floorAt(x){for(const o of obst)if(o.userData.kind==='deck'&&x>o.position.x-.9&&x<o.position.x+.9)return DECK_TOP;return 0}
 const PNAME={big:'왕소다',mag:'자석',wing:'날개'};
 const texMag=heartTex('자석!','#c0392b'),texWing=heartTex('날개!','#3b7d74'),texShield=heartTex('보호 방울!','#5b8fd6'),texPop=heartTex('퐁!','#5b8fd6');
-const bubble=new THREE.Sprite(new THREE.SpriteMaterial({map:ITX.bubble,transparent:true,opacity:.55,depthWrite:false}));bubble.scale.set(2.5,1.75,1);bubble.position.set(.2,.72,0);bubble.visible=false;soda.add(bubble);
+/* 12-21 보호막 비눗방울: 예주 「이쁜 원형이어야」 → 정원 캔버스 그림, 가로세로 같은 크기 */
+const bubTex=(()=>{const N=512,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),R=N/2-6,C=N/2;
+  let gr=g.createRadialGradient(C,C,R*.55,C,C,R);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.75,'rgba(200,230,255,.10)');gr.addColorStop(.95,'rgba(225,240,255,.45)');gr.addColorStop(1,'rgba(255,255,255,.75)');
+  g.fillStyle=gr;g.beginPath();g.arc(C,C,R,0,6.2832);g.fill();
+  for(let i=0;i<72;i++){const a0=i/72*6.2832,a1=a0+6.2832/72+.01;g.strokeStyle='hsla('+((i*5+180)%360)+',90%,75%,.55)';g.lineWidth=7;g.beginPath();g.arc(C,C,R-6,a0,a1);g.stroke()}
+  g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=3;g.beginPath();g.arc(C,C,R-1,0,6.2832);g.stroke();
+  g.fillStyle='rgba(255,255,255,.85)';g.save();g.translate(C-R*.48,C-R*.52);g.rotate(-.75);g.beginPath();g.ellipse(0,0,R*.2,R*.08,0,0,6.2832);g.fill();g.restore();
+  g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.arc(C-R*.2,C-R*.72,R*.035,0,6.2832);g.fill();
+  g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=5;g.lineCap='round';g.beginPath();g.arc(C,C,R*.82,.35,.95);g.stroke();
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t})();
+const bubble=new THREE.Sprite(new THREE.SpriteMaterial({map:bubTex,transparent:true,opacity:.9,depthWrite:false}));bubble.scale.set(2.05,2.05,1);bubble.position.set(.1,.95,0);bubble.visible=false;soda.add(bubble);
 const wingM=new THREE.MeshBasicMaterial({map:ITX.wings_open,transparent:true,alphaTest:.2,side:THREE.DoubleSide,depthWrite:false});
 const wings=new THREE.Mesh(new THREE.PlaneGeometry(1.15,.62),wingM);wings.position.set(-.05,1.0,.05);wings.visible=false;soda.add(wings);
 // 9단계: 소다가 유모차를 타고 달림(유모차 앞판이 다리를 가림, 엎드리면 바구니 안으로 쏙)
@@ -847,7 +857,7 @@ function frame(now){
   if(strl&&riding()){strl.position.set(S.x+.05,S.y+Math.abs(Math.sin(S.t*14))*.015,.3);strl.rotation.z=S.vy*.012}
   soda.position.set(S.x,S.y*(1/scl)*scl+S.lift,S.z||0);
   wings.visible=S.power==='wing';if(wings.visible){S.flap=Math.max(0,(S.flap||0)-dt);wingM.map=(S.flap>0?Math.floor(S.t*16)%2:S.y>.05&&Math.floor(S.t*6)%2)?ITX.wings_fold:ITX.wings_open}
-  if(bubble.visible)bubble.material.opacity=.45+Math.sin(S.t*5)*.1;
+  if(bubble.visible){bubble.material.opacity=.85+Math.sin(S.t*4)*.1;const k=2.05+Math.sin(S.t*3)*.035;bubble.scale.set(k,k,1)}
   // collect
   const cy=S.y+.5*scl;
   for(let i=items.length-1;i>=0;i--){const it=items[i];if(it.userData.bob)it.position.y=1.25+Math.sin(S.t*3+it.position.x)*.12;else it.rotation.y+=dt*3;
