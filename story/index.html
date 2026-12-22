@@ -93,6 +93,14 @@ body{font:15px/1.7 Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antial
 #fixTag span{padding:3px 10px;border:1px solid var(--line);background:#fff}
 #fixTag span+span{color:#fff;background:var(--ink);border-color:var(--ink)}
 
+
+/* 12-22 igloo식: 글은 왼쪽 아래 작게, 장면 사이 흰 빛, 동심원 */
+.copy{left:28px;top:auto;bottom:74px;transform:none;width:min(300px,60vw)}
+.copy .k{display:none}
+.copy h2{font:600 15px/1.4 Pretendard,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.copy p{font-size:12px;line-height:1.55;color:#8c8c8c}
+#veil{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#fff 0,#fff 35%,#ffffffd9 60%,#ffffff00 100%)}
+#hero h1{font-size:clamp(28px,4vw,52px)}
 @media(max-width:760px){
   #tl{left:16px;top:16px}#tr{right:16px;top:16px}#bl{left:16px;bottom:18px}#bar{display:none}
   .copy{left:16px;right:16px;width:auto;top:auto;bottom:86px;transform:none;background:#ffffffe6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 16px;border:1px solid var(--line)}
@@ -105,7 +113,7 @@ body{font:15px/1.7 Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antial
 </head>
 <body>
 <canvas id="gl"></canvas>
-<div id="grain"></div>
+<div id="grain"></div><div id="veil"></div>
 
 <div id="load"><div><b id="pct">0</b><span class="mono">소다 불러오는 중</span></div></div>
 
@@ -169,6 +177,7 @@ const island=new THREE.Group();scene.add(island);
 const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.7,1.75,.18,64),new THREE.MeshStandardMaterial({color:'#f3f3f1',roughness:.95}));disc.position.y=-.09;disc.receiveShadow=true;island.add(disc);
 const dTop=new THREE.Mesh(new THREE.CircleGeometry(1.68,64),new THREE.MeshStandardMaterial({color:'#ffffff',roughness:1}));dTop.rotation.x=-Math.PI/2;dTop.position.y=.002;dTop.receiveShadow=true;island.add(dTop);
 const ring=new THREE.Mesh(new THREE.RingGeometry(2.05,2.06,128),new THREE.MeshBasicMaterial({color:'#141414',transparent:true,opacity:.2}));ring.rotation.x=-Math.PI/2;ring.position.y=-.17;island.add(ring);
+const rings=[2.6,3.3,4.2,5.4].map((r,i)=>{const m=new THREE.Mesh(new THREE.RingGeometry(r,r+.012,160),new THREE.MeshBasicMaterial({color:'#141414',transparent:true,opacity:.1-i*.018}));m.rotation.x=-Math.PI/2;m.position.y=-.17;island.add(m);return m});
 
 // 소다
 const soda=new THREE.Group();scene.add(soda);let mixer=null,acts={},cur=null,meshes=[],skel=null;
@@ -224,7 +233,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
   if(ci===2){const a=-.3+t*.5;wP.set(Math.sin(a)*5,1.35,Math.cos(a)*5);wT.set(0,.95,0);
     // 사진 → 시안 5장 → 4방향 그림을 한 줄씩 차례로, 소다 머리 위에 카메라를 향해 가지런히 (12-21 예주: 배치 다시)
     const rt=tmp.set(1,0,0).applyQuaternion(cam.quaternion).setY(0).normalize(),bk=V(camP.x,0,camP.z).normalize().multiplyScalar(-.9),k=isM?.62:.8,Y=isM?1.75:1.66;
-    const xo=isM?0:-.75,put=(m,x,y,sc,op)=>{m.position.set(bk.x+rt.x*(x*k+xo),y,bk.z+rt.z*(x*k+xo));m.scale.setScalar(sc*k);m.lookAt(camP.x,y,camP.z);setOp(m,op)};
+    const xo=0,put=(m,x,y,sc,op)=>{m.position.set(bk.x+rt.x*(x*k+xo),y,bk.z+rt.z*(x*k+xo));m.scale.setScalar(sc*k);m.lookAt(camP.x,y,camP.z);setOp(m,op)};
     const ph=fade(cl(t/.26),.25,.25),dr=fade(cl((t-.26)/.28),.18,.18),tu=fade(cl((t-.54)/.22),.25,.25),un=fade(cl((t-.76)/.24),.25,.05);
     photos.forEach((m,i)=>put(m,(i-.5)*.95,Y+.05,1,ph*.97));
     drafts.forEach((m,i)=>put(m,(i-2)*1.02,Y,i===1?1.12:.98,dr*(i===1?1:.9)));
@@ -243,7 +252,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
     $('fixTx').textContent=F.tx;fixTag.style.opacity=op;[F.b,F.a].forEach((m,j)=>{const g=m.geometry.parameters,sc=m.scale.x;tmp.set(-g.width/2*sc,g.height/2*sc+.02,0).applyQuaternion(m.quaternion).add(m.position).project(cam);fixTag.children[j].style.transform='translate('+((tmp.x+1)/2*innerWidth)+'px,'+((1-tmp.y)/2*innerHeight-22)+'px)'})}
   if(ci===7){wP.set(0,1.05,5.2);wT.set(0,1.05,0);soda.position.set(isM?-.15:-1.35,isM?0:.2,0);soda.rotation.y=-Math.PI/2+.35+Math.sin(T*.6)*.12;anim='Idle';
     ending.position.set(isM?0:1.2,isM?1.95:1.3,-.6);ending.scale.setScalar(isM?.48:.55);ending.lookAt(wP);setOp(ending,cl(t*3))}
-  const wantOff=(innerWidth>760&&ci>=1&&ci<=6)?-innerWidth*.16:0;offX+=(wantOff-offX)*Math.min(1,dt*3);
+  const wantOff=0;offX+=(wantOff-offX)*Math.min(1,dt*3);
   if(Math.abs(offX)>.5)cam.setViewOffset(innerWidth,innerHeight,offX,0,innerWidth,innerHeight);else cam.clearViewOffset();
   if(isM){tmp.subVectors(wP,wT).multiplyScalar(1.25);wP.copy(wT).add(tmp)}
   // 카메라 부드럽게
@@ -267,6 +276,9 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
   labs.forEach((l,i)=>{l.classList.toggle('on',showL[i]);if(!showL[i])return;
     if(i===3&&drafts[1].visible)tmp.copy(drafts[1].position);else tmp.copy(lAnch[i]);tmp.project(cam);
     l.style.transform='translate('+((tmp.x+1)/2*innerWidth)+'px,'+((1-tmp.y)/2*innerHeight)+'px)'});
+  let near=1;CH.slice(1).forEach(c=>near=Math.min(near,Math.abs(p-c.a)));const pulse=Math.max(0,1-near/.014);
+  $('veil').style.opacity=(pulse*pulse*.92).toFixed(3);
+  rings.forEach((m,i)=>{const k=1+((T*.06+i*.25)%1)*.08+pulse*.6;m.scale.setScalar(k)});
   R.render(scene,cam)}
 
 // 로딩
