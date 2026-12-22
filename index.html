@@ -246,6 +246,41 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .mScroll::before{content:"";position:absolute;left:0;right:0;top:-1px;height:14%;background:linear-gradient(#e4eef0,#e4eef000);pointer-events:none;z-index:0}
 #stages{z-index:1}
 
+/* 12-22 바깥 페이지 다듬기 */
+body{background:radial-gradient(ellipse 120% 60% at 50% -10%,#fff3e2,#0000 60%),var(--bg)}
+header{align-items:center!important;justify-content:space-between;padding:16px 16px 12px!important}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 3px 0 3px #e7b48a}
+.brand h1{font-size:30px!important}
+.brand p{margin:2px 0 0;font:15px Jua,"Gowun Dodum",sans-serif;color:#8a5f40;opacity:1}
+.hlinks{display:flex;gap:8px}
+.hlinks a{font:15px Jua,"Gowun Dodum",sans-serif;color:var(--menuInk);text-decoration:none;background:var(--cream);padding:8px 14px;border-radius:99px;outline:1.5px dashed var(--stitch);outline-offset:-4px;box-shadow:0 2px 0 #0000001f}
+.hlinks a:hover{background:#fff}
+#pad button{font-family:Jua,"Gowun Dodum",sans-serif!important;font-weight:400!important}
+.keys{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin:18px 0 0;font:15px Jua,"Gowun Dodum",sans-serif;color:#6b4a33}
+.keys kbd{display:inline-block;min-width:30px;padding:3px 8px;margin-right:4px;border-radius:7px;background:var(--cream);border-bottom:3px solid #d6a46f;font:600 13px Fredoka,sans-serif;color:var(--menuInk);text-align:center}
+.rotate{display:none;margin:12px 0 0;text-align:center;font-size:14px;color:#6b4a33}
+@media(hover:hover) and (pointer:fine){#pad{display:none}}
+@media(hover:none),(pointer:coarse){.keys{display:none}}
+@media(orientation:portrait) and (pointer:coarse){.rotate{display:block}}
+.help{margin-top:30px!important;gap:14px!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:760px){.help{grid-template-columns:1fr!important}}
+.items img.red{filter:hue-rotate(-38deg) saturate(2.2) brightness(.95)}
+.help .hh{grid-column:1/-1;margin:0;font:22px Jua,"Gowun Dodum",sans-serif;color:var(--menuInk)}
+.help .hc{background:var(--cream)!important;border-radius:18px!important;padding:18px 20px!important;outline:1.5px dashed var(--stitch);outline-offset:-6px;box-shadow:0 3px 0 #0000001a}
+.help .hk{display:inline-block;font:13px Jua,sans-serif;color:#fff;background:var(--pill);border-radius:99px;padding:2px 10px}
+.help h3{margin:8px 0 4px;font:19px Jua,"Gowun Dodum",sans-serif;color:var(--menuInk)}
+.help p{color:#4a3a30}
+.stars3{margin-top:6px!important;font-size:22px!important;color:#ffc93c!important;letter-spacing:2px;text-shadow:0 2px 0 #d0742c}
+.items{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.items li{display:flex;align-items:center;gap:10px;font-size:14px;color:#4a3a30}
+.items img,.items .ib{width:30px;height:30px;object-fit:contain;flex:none}
+.items .ib{border-radius:50%;box-shadow:inset 0 -3px 0 #0003}
+.items b{font-family:Jua,sans-serif;font-weight:400;color:var(--menuInk);margin-right:6px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:26px;padding-top:14px;border-top:1.5px dashed var(--stitch);font-size:13px;color:#8a5f40}
+.foot a{color:var(--menuInk);font-family:Jua,sans-serif;text-decoration:none}
+@media(max-width:520px){.brand h1{font-size:24px!important}.brand img{width:38px;height:38px}.brand p{font-size:13px}.hlinks a{padding:6px 10px;font-size:13px}}
+
 /* 12-21 게임다운 요소 (예주: 「아마추어 같아」 → 소리·손맛·화면 흐름·진행 막대) */
 #prog{display:flex;align-items:center;gap:clamp(4px,1.6cqh,8px);padding-right:clamp(10px,3.4cqh,16px)!important}
 #prog b{font-weight:400;white-space:nowrap}
@@ -286,7 +321,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 </style>
 </head>
 <body>
-<header><h1>Soda Trot</h1><p id="sub">시험판 17 (소리·콤보·3·2·1)</p></header>
+<header><div class="brand"><img src="art/ui/soda_face.webp" alt=""><div><h1>Soda Trot</h1><p>반려견 소다와 달리는 3D 러너</p></div></div><nav class="hlinks"><a href="story/process.html">만든 과정</a><a href="story/">3D 소개</a></nav></header>
 <main>
   <div id="stage">
     <button id="pz" type="button">일시정지</button><button id="fs" type="button">전체화면</button><div id="pauseM" hidden><div class="card"><b>잠깐 쉬어요</b><div class="row"><button class="main" id="pResume" type="button">계속하기</button></div><div class="row"><button id="pRestart" type="button">이 단계 처음부터</button><button id="pEnd" type="button">도착 장면 바로 보기</button></div><small>단계 골라서 시험하기</small><div class="row" id="pStages"></div></div></div><button class="tbtn" id="tDuck" type="button">엎드리기</button><button class="tbtn" id="tJump" type="button">점프</button><div id="light"></div><div id="vig"></div><div id="touchHint"><div>왼쪽 꾹 누르기<br>엎드리기</div><div>오른쪽 탭<br>점프</div></div><div id="flash"></div><div id="hud"><span class="pill" id="treats">간식 0</span><span class="pill" id="dist">0%</span><span class="pill" id="power"></span></div>
@@ -299,12 +334,19 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     <div id="clear" hidden><div class="card"><b id="clearTitle"></b><span id="story"></span><div id="stars"></div><span id="clearTxt"></span><button id="again" type="button">다시 달리기</button><button id="next" type="button" hidden>다음 단계</button><small id="nextTxt"></small></div></div>
   </div>
   <div id="pad"><button id="jump" type="button">점프</button><button id="slide" type="button">엎드리기</button></div>
+  <p class="keys pcOnly2"><span><kbd>Space</kbd> 점프</span><span><kbd>↓</kbd> 엎드리기 (누르고 있기)</span><span><kbd>P</kbd> 일시정지</span><span><kbd>M</kbd> 소리</span></p>
+  <p class="rotate">폰을 <b>가로로 돌리고</b> 「전체화면」을 누르면 더 크게 할 수 있어요.</p>
   <section class="help">
-    <div><h2>자동으로 달려요</h2><p id="helpTxt">돌은 점프, 깃발 줄은 엎드려서 지나가요. 점프는 두 번까지 돼요.</p></div>
-    <div><h2>부딪히면 간식을 흘려요</h2><p>걸리면 간식 3개를 떨어뜨리지만 게임은 계속돼요. 도착하면 다음 단계가 열리고, 간식을 많이 지킬수록 별이 늘어요.</p></div>
-    <div><h2>강화 간식 (임시)</h2><p>빨간 간식 = 왕소다: 커져서 돌을 밀어내요. 늘어나기는 빼고, 장착 아이템으로 바꿀 예정이에요.</p></div>
+    <h2 class="hh">놀이 방법</h2>
+    <div class="hc"><b class="hk">달리기</b><h3>자동으로 달려요</h3><p id="helpTxt">돌은 점프, 깃발 줄은 엎드려서 지나가요. 점프는 두 번까지 돼요.</p></div>
+    <div class="hc"><b class="hk">별 받기</b><h3>간식을 지켜요</h3><p>부딪히면 간식 3개를 흘리지만 게임은 계속돼요. 도착하면 별 1개, 간식을 절반 지키면 2개, 80% 지키면 3개예요.</p><p class="stars3">★★★</p></div>
+    <div class="hc"><b class="hk">아이템</b><h3>길에서 줍는 도움</h3><ul class="items">
+      <li><img class="red" src="art/items/goldbone.webp" alt=""><span><b>왕소다</b>커져서 돌을 밀어내요</span></li>
+      <li><img src="art/items/magnet.webp" alt=""><span><b>자석</b>간식을 끌어와요</span></li>
+      <li><img src="art/items/feather.webp" alt=""><span><b>날개</b>잠깐 하늘을 날아요</span></li>
+      <li><img src="art/items/bubble.webp" alt=""><span><b>보호 방울</b>한 번 막아 줘요</span></li></ul></div>
   </section>
-  <p class="note">간식 모양은 임시예요. 고구마·육포·치즈로 바꿀 예정이에요.</p>
+  <footer class="foot"><span>Soda Trot · 시험판 18</span><a href="story/process.html">만든 과정 보기 →</a></footer>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>

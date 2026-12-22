@@ -25,7 +25,8 @@ h1,h2,h3{font-weight:600;line-height:1.3;margin:0;letter-spacing:-.025em}
 .top nav{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
 .top nav::-webkit-scrollbar{display:none}
 .top nav a{text-decoration:none;color:var(--soft);white-space:nowrap;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase}
-.top nav a:hover{color:var(--ink)}
+.top nav a:hover,.top nav a.on{color:var(--ink)}
+.top nav a.on{text-decoration:underline;text-underline-offset:6px}
 .btn{display:inline-flex;align-items:center;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--bg);background:var(--ink);border:1px solid var(--ink);padding:10px 18px;text-decoration:none}
 .btn.ghost{background:transparent;color:var(--ink)}
 .top .btn{padding:6px 12px;font-size:11px;flex:none}
@@ -209,15 +210,26 @@ figcaption b{font-size:11px;color:var(--ink);margin-right:8px}
 </section>
 
 <section class="ch" id="play">
-  <div class="chHead rv"><div class="chNum">5</div><div><small>Play</small><h2>점프와 엎드리기</h2></div></div>
-  <p class="lead rv">소다는 자동으로 달리고, 조작은 <b>점프</b>와 <b>엎드리기</b> 두 가지입니다. 부딪히면 간식 3개를 잃지만 게임은 계속되고, 지킨 간식 비율로 별을 받습니다.</p>
+  <div class="chHead rv"><div class="chNum">5</div><div><small>Play</small><h2>점프와 엎드리기, 그리고 손맛</h2></div></div>
+  <p class="lead rv">소다는 자동으로 달리고, 조작은 <b>점프</b>와 <b>엎드리기</b> 두 가지입니다. 부딪히면 간식 3개를 잃지만 게임은 계속되고, 지킨 간식 비율로 별을 받습니다. 누를 때마다 소리와 움직임이 바로 돌아오도록 연출을 더했습니다.</p>
   <div class="grid g2">
-    <figure class="rv"><div class="frame r169 zoom"><img src="img/map.webp" alt="지도 모양 단계 선택 화면" loading="lazy"></div><figcaption><b>단계 지도</b>10단계 선택 화면</figcaption></figure>
+    <figure class="rv"><div class="frame r169 zoom"><img src="img/map2.webp" alt="그림 지도 모양 단계 선택 화면" loading="lazy"></div><figcaption><b>단계 지도</b>그림 지도 위 나무 이정표로 10단계를 고릅니다.</figcaption></figure>
     <figure class="rv"><div class="frame r169 zoom"><img src="img/arrive1.webp" alt="1단계 도착과 별 3개" loading="lazy"></div><figcaption><b>도착 · 별</b>도착 1개 · 간식 50% 2개 · 80% 3개</figcaption></figure>
     <figure class="rv"><div class="frame r169 zoom"><img src="img/item_wing.webp" alt="날개 아이템으로 나는 소다" loading="lazy"></div><figcaption><b>날개</b>일정 시간 날아서 장애물을 넘음</figcaption></figure>
-    <figure class="rv"><div class="frame r169 zoom"><img src="img/item_bubble.webp" alt="보호 방울 아이템" loading="lazy"></div><figcaption><b>보호 방울</b>한 번 부딪혀도 간식을 잃지 않음</figcaption></figure>
+    <figure class="rv"><div class="frame r169 zoom"><img src="img/shield_round.webp" alt="동그란 보호 방울에 싸인 소다" loading="lazy"></div><figcaption><b>보호 방울</b>한 번 부딪혀도 간식을 잃지 않음</figcaption></figure>
     <figure class="rv"><div class="frame r169 zoom"><img src="img/laundry.webp" alt="빨래 줄 아래로 엎드리기" loading="lazy"></div><figcaption><b>엎드리기</b>빨랫줄 아래 통과</figcaption></figure>
     <figure class="rv"><div class="frame r169 zoom"><img src="img/pause.webp" alt="일시정지와 단계 선택 메뉴" loading="lazy"></div><figcaption><b>일시정지</b>폰: 왼쪽 누르기 = 엎드리기, 오른쪽 탭 = 점프</figcaption></figure>
+    <figure class="rv"><div class="frame r169 zoom"><img src="img/count.webp" alt="출발 전 3 2 1 카운트다운과 위쪽 진행 막대" loading="lazy"></div><figcaption><b>3·2·1</b>출발 전 카운트다운, 위쪽에는 소다 얼굴이 하트까지 가는 진행 막대</figcaption></figure>
+    <figure class="rv"><div class="frame r169 zoom"><img src="img/combo.webp" alt="간식을 연달아 먹어 9 콤보가 뜬 화면" loading="lazy"></div><figcaption><b>콤보</b>간식을 연달아 먹으면 콤보와 칭찬, 먹은 간식은 간식 칸으로 날아갑니다.</figcaption></figure>
+  </div>
+  <div class="note rv">
+    <h3>손맛을 만드는 작은 반응</h3>
+    <ol>
+      <li><b>소리</b> — 점프·착지·간식·부딪힘·별마다 효과음을 넣고, 단계마다 조와 빠르기가 다른 배경음악을 브라우저에서 바로 만들어 재생합니다.</li>
+      <li><b>부딪힘</b> — 화면이 아주 잠깐 멈추고 가장자리가 붉게 번쩍이며, 간식이 바닥에 흩어집니다.</li>
+      <li><b>착지</b> — 땅에 닿을 때 몸이 살짝 눌리고 먼지가 일어, 높이 뛸수록 더 크게 반응합니다.</li>
+      <li><b>화면 흐름</b> — 로딩 화면, 동그랗게 열고 닫히는 전환, 결과 화면에서 별이 하나씩 박히는 연출을 넣었습니다.</li>
+    </ol>
   </div>
 </section>
 
@@ -245,6 +257,27 @@ figcaption b{font-size:11px;color:var(--ink);margin-right:8px}
     <figure class="before rv"><span class="tag">전</span><div class="frame r169 zoom"><img src="img/pigeon_before.webp" alt="수정 전: 사실적인 비둘기" loading="lazy"></div></figure>
     <figure class="after rv"><span class="tag">후</span><div class="frame r169 zoom"><img src="img/pigeon_after.webp" alt="수정 후: 귀여운 비둘기" loading="lazy"></div></figure>
   </div>
+
+  <h3 class="baTitle rv">킁킁 동작에서 발이 땅에 박힘</h3>
+  <p class="baWhy rv">눈으로 맞추면 발이 바닥 아래로 내려가서, 블렌더에서 발끝과 코의 높이를 재며 자세를 다시 잡았습니다.</p>
+  <div class="ba">
+    <figure class="before rv"><span class="tag">전</span><div class="frame zoom" style="background:#f4f4f2"><img src="img/sniff_before.webp" alt="수정 전: 킁킁 동작에서 고개가 말리고 발이 박힘" loading="lazy"></div></figure>
+    <figure class="after rv"><span class="tag">후</span><div class="frame zoom" style="background:#f4f4f2"><img src="img/sniff_after.webp" alt="수정 후: 발은 바닥 위, 코만 땅 가까이" loading="lazy"></div></figure>
+  </div>
+
+  <h3 class="baTitle rv">단계 선택 화면이 밋밋함</h3>
+  <p class="baWhy rv">초록 바탕 위 동그라미만으로는 게임 같지 않아, 그림 지도 위에 길과 장소를 그리고 나무 이정표를 세웠습니다.</p>
+  <div class="ba">
+    <figure class="before rv"><span class="tag">전</span><div class="frame r169 zoom"><img src="img/map.webp" alt="수정 전: 초록 바탕 위 동그라미 단계" loading="lazy"></div></figure>
+    <figure class="after rv"><span class="tag">후</span><div class="frame r169 zoom"><img src="img/map2.webp" alt="수정 후: 그림 지도 위 나무 이정표" loading="lazy"></div></figure>
+  </div>
+
+  <h3 class="baTitle rv">보호 방울이 납작한 타원</h3>
+  <p class="baWhy rv">그림을 가로로 늘려 붙여서 타원이 됐습니다. 가로세로를 같게 하고, 가운데가 투명한 방울로 다시 그렸습니다.</p>
+  <div class="ba">
+    <figure class="before rv"><span class="tag">전</span><div class="frame r169 zoom"><img src="img/item_bubble.webp" alt="수정 전: 납작한 타원 보호 방울" loading="lazy"></div></figure>
+    <figure class="after rv"><span class="tag">후</span><div class="frame r169 zoom"><img src="img/shield_round.webp" alt="수정 후: 동그란 보호 방울" loading="lazy"></div></figure>
+  </div>
 </section>
 
 </main>
@@ -253,7 +286,7 @@ figcaption b{font-size:11px;color:var(--ink);margin-right:8px}
   <div class="wrap">
     <h2 class="rv">Soda Trot</h2>
     <p class="rv">웹에서 바로 할 수 있습니다. 폰은 가로 화면을 권장합니다.</p>
-    <a class="btn rv" href="../">게임 하기</a>
+    <div class="cta rv" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="../">게임 하기</a><a class="btn ghost" href="./">3D 소개로</a></div>
     <div class="tools rv"><span>그림 · Seedream 5.5</span><span>3D 모델 · Meshy</span><span>뼈대 · 동작 · Blender + Python</span><span>게임 · Three.js</span><span>개발 · Claude Code</span></div>
   </div>
 </footer>
@@ -262,6 +295,7 @@ figcaption b{font-size:11px;color:var(--ink);margin-right:8px}
 <script>
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const nav=[...document.querySelectorAll('.top nav a')],so=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)nav.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))},{rootMargin:'-45% 0px -50% 0px'});document.querySelectorAll('section.ch').forEach(x=>so.observe(x));
 const lb=document.getElementById('lb'),li=lb.querySelector('img');
 document.querySelectorAll('.zoom').forEach(f=>f.addEventListener('click',()=>{const i=f.querySelector('img');li.src=i.src;li.alt=i.alt;lb.classList.add('on')}));
 lb.addEventListener('click',()=>lb.classList.remove('on'));
