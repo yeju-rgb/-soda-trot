@@ -225,12 +225,12 @@ function lookAtMouse(dt,T,on){
     const dist=_hp.distanceTo(cam.position);_v.copy(cam.position).addScaledVector(_ray,dist).sub(_hp).normalize();
     const fw=_q.setFromAxisAngle(UP,soda.rotation.y),f=new THREE.Vector3(1,0,0).applyQuaternion(fw);
     let yaw=Math.atan2(-( _v.z*f.x-_v.x*f.z ),_v.x*f.x+_v.z*f.z),pitch=Math.asin(Math.max(-1,Math.min(1,_v.y)));
-    yaw=Math.max(-.5,Math.min(.5,yaw));pitch=Math.max(-.3,Math.min(.4,pitch));
+    yaw=Math.max(-.28,Math.min(.28,yaw));pitch=Math.max(-.1,Math.min(.12,pitch));
     MS.yaw+=(yaw-MS.yaw)*Math.min(1,dt*6);MS.pitch+=(pitch-MS.pitch)*Math.min(1,dt*6)}
   if(!bHead)return;
   const side=new THREE.Vector3(0,0,1).applyAxisAngle(UP,soda.rotation.y);
   const D=new THREE.Quaternion().setFromAxisAngle(UP,MS.yaw).multiply(new THREE.Quaternion().setFromAxisAngle(side,MS.pitch));
-  soda.updateMatrixWorld(true);turnBone(bNeck,D,.4);bNeck&&bNeck.updateMatrixWorld(true);turnBone(bHead,D,.6)}
+  soda.updateMatrixWorld(true);turnBone(bHead,D,1)} // 12-22 예주 「기괴해」: 목은 돌리지 않음(하네스 찢어짐), 머리만 작게
 
 // ── 스크롤
 let target=0,prog=0;
@@ -290,7 +290,7 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
   // 동작 (12-21 예주: 스크롤 멈추면 소다도 멈춤)
   if((ci===4||ci===5)&&!moving)anim='Idle';
   if(mixer){if(anim==='Jump'&&cur===acts.Jump&&!cur.isRunning())cur.reset().play();play(anim);mixer.update(dt)}
-  lookAtMouse(dt,T,ci!==3&&!(ci===4&&moving));
+  lookAtMouse(dt,T,ci!==1&&ci!==3&&!(ci===4&&moving));
   // 글·HUD
   if(ci!==lastCh){lastCh=ci;document.querySelectorAll('.copy').forEach(s=>s.classList.toggle('on',+s.dataset.ch===ci));
     $('chNo').textContent=String(ci).padStart(2,'0');$('chName').textContent=c.n;
