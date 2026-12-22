@@ -78,6 +78,16 @@ body{font:15px/1.7 Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antial
 #load b{display:block;font:500 40px/1 Pretendard,sans-serif;margin-bottom:10px;letter-spacing:-.02em}
 #grain{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
+
+/* 12-22 다듬기: 한국어 라벨, 글 판, 라벨 겹침 */
+.lab .tx{font:500 12px Pretendard,sans-serif;letter-spacing:0;text-transform:none}
+.lab.flip .ln{transform:rotate(152deg)}
+.lab.flip .tx{left:-112px;top:14px}
+.copy{background:#f6f6f4d9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:22px 24px;border:1px solid var(--line)}
+.copy .k{letter-spacing:.04em}
+.copy li{font-size:13px}
+#stageTag span{letter-spacing:.04em}
+#bar span{letter-spacing:.02em}
 @media(max-width:760px){
   #tl{left:16px;top:16px}#tr{right:16px;top:16px}#bl{left:16px;bottom:18px}#bar{display:none}
   .copy{left:16px;right:16px;width:auto;top:auto;bottom:86px;transform:none;background:#f6f6f4e6;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:14px 16px;border:1px solid var(--line)}
@@ -92,35 +102,35 @@ body{font:15px/1.7 Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antial
 <canvas id="gl"></canvas>
 <div id="grain"></div>
 
-<div id="load"><div><b id="pct">0</b><span class="mono">Loading soda</span></div></div>
+<div id="load"><div><b id="pct">0</b><span class="mono">소다 불러오는 중</span></div></div>
 
-<div class="hud" id="tl"><b>SODA TROT</b><span class="mono" style="color:var(--soft)">3D runner · 2026</span></div>
+<div class="hud" id="tl"><b>SODA TROT</b><span class="mono" style="color:var(--soft)">3D 러너 · 2026</span></div>
 <div class="hud" id="tr"><a class="chip" href="process.html">제작 과정 자세히</a><a class="chip fill" href="../">게임 하기</a></div>
-<div class="hud" id="bl"><span id="chNo">00</span><span class="mono"><span id="chName">Intro</span><span id="chOf">/ 06</span></span></div>
+<div class="hud" id="bl"><span id="chNo">00</span><span class="mono"><span id="chName">시작</span><span id="chOf">/ 06</span></span></div>
 <div id="bar" class="mono"><i></i></div>
 
 <div id="hero">
   <h1>SODA TROT</h1>
   <p>닥스훈트 소다가 주인공인 3D 러너 게임</p>
-  <div class="mono">Scroll</div>
+  <div class="mono">아래로 내려 보세요 <i>↓</i></div>
 </div>
 
-<section class="copy" data-ch="1"><div class="mono k">01 — Story</div><h2>냄새를 따라가는 여행</h2><p>소다가 언니의 냄새를 따라 길을 나섭니다. 단계가 끝날 때마다 언니의 물건을 찾고, 마지막 단계에서 언니를 만납니다.</p><ul class="mono"><li><span>Motion</span><span>sniff → perk</span></li><li><span>Stages</span><span>10</span></li></ul></section>
-<section class="copy" data-ch="2"><div class="mono k">02 — Character</div><h2>사진에서 캐릭터로</h2><p>소다 사진 8장으로 그림체 시안 5가지를 만들고, 3D로 옮기기 좋은 2번을 골랐습니다.</p><ul class="mono"><li><span>Photos</span><span>8</span></li><li><span>Style drafts</span><span>5 → #2</span></li><li><span>Turnaround</span><span>4 views</span></li></ul></section>
-<section class="copy" data-ch="3"><div class="mono k">03 — Rig &amp; Motion</div><h2>네 발 뼈대와 동작</h2><p>자동 뼈대는 사람용이라 개에 맞지 않았습니다. 블렌더에서 척추·목·귀·꼬리·네 다리 뼈대를 직접 짜고, 파이썬으로 동작 9개를 만들었습니다.</p><ul class="mono"><li><span>Rig</span><span>Blender · Python</span></li><li><span>Clips</span><span>9</span></li></ul></section>
-<section class="copy" data-ch="4"><div class="mono k">04 — World</div><h2>소다가 다니던 10곳</h2><p>실제로 산책하던 곳을 봄부터 겨울 순서로 배치했습니다. 단계마다 장소에 맞는 장애물이 나옵니다.</p></section>
-<section class="copy" data-ch="5"><div class="mono k">05 — Play</div><h2>점프와 엎드리기</h2><p>소다는 자동으로 달리고, 조작은 점프와 엎드리기 두 가지입니다. 부딪히면 간식 3개를 잃지만 게임은 계속됩니다.</p><ul class="mono"><li><span>Stars</span><span>arrive · 50% · 80%</span></li><li><span>Items</span><span>wings · bubble · magnet</span></li><li><span>Phone</span><span>left hold · right tap</span></li></ul></section>
+<section class="copy" data-ch="1"><div class="mono k">01 이야기</div><h2>냄새를 따라가는 여행</h2><p>소다가 언니의 냄새를 따라 길을 나섭니다. 단계가 끝날 때마다 언니의 물건을 찾고, 마지막 단계에서 언니를 만납니다.</p><ul><li><span>도착 동작</span><span>킁킁 → 귀 쫑긋</span></li><li><span>단계</span><span>10곳</span></li></ul></section>
+<section class="copy" data-ch="2"><div class="mono k">02 캐릭터</div><h2>사진에서 캐릭터로</h2><p>소다 사진 8장으로 그림체 시안 5가지를 만들고, 3D로 옮기기 좋은 2번을 골랐습니다.</p><ul><li><span>사진</span><span>8장</span></li><li><span>그림체 시안</span><span>5개 중 2번</span></li><li><span>모델용 그림</span><span>앞·옆·뒤 4방향</span></li></ul></section>
+<section class="copy" data-ch="3"><div class="mono k">03 뼈대 · 동작</div><h2>네 발 뼈대와 동작</h2><p>자동 뼈대는 사람용이라 개에 맞지 않았습니다. 블렌더에서 척추·목·귀·꼬리·네 다리 뼈대를 직접 짜고, 파이썬으로 동작 9개를 만들었습니다.</p><ul><li><span>도구</span><span>블렌더 · 파이썬</span></li><li><span>동작</span><span>9개</span></li></ul></section>
+<section class="copy" data-ch="4"><div class="mono k">04 장소</div><h2>소다가 다니던 10곳</h2><p>실제로 산책하던 곳을 봄부터 겨울 순서로 배치했습니다. 단계마다 장소에 맞는 장애물이 나옵니다.</p></section>
+<section class="copy" data-ch="5"><div class="mono k">05 플레이</div><h2>점프와 엎드리기</h2><p>소다는 자동으로 달리고, 조작은 점프와 엎드리기 두 가지입니다. 부딪히면 간식 3개를 잃지만 게임은 계속되고, 누를 때마다 소리와 움직임이 바로 돌아옵니다.</p><ul><li><span>별</span><span>도착 · 간식 50% · 80%</span></li><li><span>아이템</span><span>날개 · 보호 방울 · 자석 · 왕소다</span></li><li><span>폰 조작</span><span>왼쪽 누르기 · 오른쪽 탭</span></li></ul></section>
 
-<div id="stageTag" class="mono"><span id="sNo">Stage 01</span><b id="sName">동네하천길</b></div>
+<div id="stageTag" class="mono"><span id="sNo">1단계</span><b id="sName">동네하천길</b></div>
 
-<div id="end"><div class="mono" style="color:var(--soft);margin-bottom:12px">06 — Home</div><h2>집 앞에서 끝나는 여행</h2><p>마지막 단계에서 소다는 언니를 만납니다.</p><div class="row"><a class="chip fill" href="../">게임 하기</a><a class="chip" href="process.html">제작 과정 자세히</a></div></div>
+<div id="end"><div class="mono" style="color:var(--soft);margin-bottom:12px">06 집</div><h2>집 앞에서 끝나는 여행</h2><p>마지막 단계에서 소다는 언니를 만납니다.</p><div class="row"><a class="chip fill" href="../">게임 하기</a><a class="chip" href="process.html">제작 과정 자세히</a></div></div>
 
-<div class="lab" id="lab0"><i class="dot"></i><i class="ln"></i><span class="tx mono">Soda</span></div>
-<div class="lab" id="lab1"><i class="dot"></i><i class="ln"></i><span class="tx mono">Harness</span></div>
-<div class="lab" id="lab2"><i class="dot"></i><i class="ln"></i><span class="tx mono">Sniff → perk</span></div>
-<div class="lab" id="lab3"><i class="dot"></i><i class="ln"></i><span class="tx mono">Draft 02</span></div>
-<div class="lab" id="lab4"><i class="dot"></i><i class="ln"></i><span class="tx mono">Rig</span></div>
-<div class="lab" id="lab5"><i class="dot"></i><i class="ln"></i><span class="tx mono">Clips × 9</span></div>
+<div class="lab" id="lab0"><i class="dot"></i><i class="ln"></i><span class="tx">소다</span></div>
+<div class="lab flip" id="lab1"><i class="dot"></i><i class="ln"></i><span class="tx">하네스</span></div>
+<div class="lab" id="lab2"><i class="dot"></i><i class="ln"></i><span class="tx">킁킁 → 귀 쫑긋</span></div>
+<div class="lab" id="lab3"><i class="dot"></i><i class="ln"></i><span class="tx">고른 시안</span></div>
+<div class="lab" id="lab4"><i class="dot"></i><i class="ln"></i><span class="tx">직접 짠 뼈대</span></div>
+<div class="lab" id="lab5"><i class="dot"></i><i class="ln"></i><span class="tx">동작 9개</span></div>
 
 <div id="track"></div>
 
@@ -129,7 +139,7 @@ body{font:15px/1.7 Pretendard,system-ui,sans-serif;-webkit-font-smoothing:antial
 <script src="../soda_glb.js"></script>
 <script>
 // ── 장 구성: 스크롤 0~1을 나눠 씀
-const CH=[{n:'Intro',a:0,b:.09},{n:'Story',a:.09,b:.22},{n:'Character',a:.22,b:.38},{n:'Rig & Motion',a:.38,b:.52},{n:'World',a:.52,b:.82},{n:'Play',a:.82,b:.92},{n:'Home',a:.92,b:1.001}];
+const CH=[{n:'시작',a:0,b:.09},{n:'이야기',a:.09,b:.22},{n:'캐릭터',a:.22,b:.38},{n:'뼈대 · 동작',a:.38,b:.52},{n:'장소',a:.52,b:.82},{n:'플레이',a:.82,b:.92},{n:'집',a:.92,b:1.001}];
 const STAGES=[['동네하천길','#cfe6f5'],['할머니댁 마당','#d6e9f2'],['넓은 들판','#cfe6f5'],['바다 해변','#bfe3f5'],['한강','#f3c49c'],['낙엽길','#f6dcb4'],['눈 오던 날 제주','#e3ebf3'],['냄새 맡기 구간','#e8f2c8'],['유모차 구간','#cfe8f7'],['집 앞','#f6cfb4']];
 const $=id=>document.getElementById(id);
 const bar=$('bar');CH.slice(1).forEach((c,i)=>{const s=document.createElement('span');s.textContent=String(i+1).padStart(2,'0')+' '+c.n;s.style.top=(c.a*100)+'%';bar.appendChild(s)});
@@ -171,7 +181,7 @@ const setOp=(m,o)=>{m.material.opacity=o;m.userData.f.material.opacity=o;m.visib
 const drafts=[1,2,3,4,5].map(i=>card('img/draft'+i+'.webp',.9,.9));
 const photos=[card('img/photo1.webp',.75,1),card('img/photo2.webp',.75,1)];
 const turn=card('img/turnaround.webp',2.6,.65);
-const playCards=[['map',1.6,.9],['arrive1',1.6,.9],['item_wing',1.6,.9],['pause',1.6,.9]].map(([n,w,h])=>card('img/'+n+'.webp',w,h));
+const playCards=[['map2',1.36,.73],['combo',1.36,.73],['count',1.36,.73],['shield_round',1.36,.73]].map(([n,w,h])=>card('img/'+n+'.webp',w,h));
 const ending=card('img/ending.webp',4.2,2.36);
 // 10단계 판
 const panels=STAGES.map((s,i)=>{const m=card('../art/s'+(i+1)+'/backdrop.webp',5.2,2.6);return m});
@@ -209,15 +219,15 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
     photos.forEach((m,i)=>put(m,(i-.5)*.95,Y+.05,1,ph*.97));
     drafts.forEach((m,i)=>put(m,(i-2)*1.02,Y,i===1?1.12:.98,dr*(i===1?1:.9)));
     put(turn,0,Y,1.2,tu)}
-  if(ci===3){const e=ease(t);wP.set(-2.6+e*5,1.1+Math.sin(t*3)*.15,3.1-e*.6);wT.set(0,.5,0);wireOn=true;anim=['Run','Jump','Slide','SniffWalk','Run'][Math.min(4,Math.floor(t*5))]}
+  if(ci===3){const e=ease(t);wP.set(-2.8+e*5.2,1.15+Math.sin(t*3)*.15,3.9-e*.5);wT.set(0,.5,0);wireOn=true;anim=['Run','Jump','Slide','SniffWalk','Run'][Math.min(4,Math.floor(t*5))]}
   if(ci===4){runOn=true;anim='Run';const k=t*10,si=Math.min(9,Math.floor(k));
     wP.set(.9,1.0,5.3);wT.set(isM?.35:.9,isM?1.05:.85,0);bgTo.set(STAGES[si][1]).lerp(new THREE.Color('#f6f6f4'),.82);
     panels.forEach((m,i)=>{const d=i-k+.5;m.position.set(d*6,1.55,-2.6);m.lookAt(m.position.x,1.55,10);setOp(m,cl(1-Math.abs(d)/1.1)*fade(t,.03,.03))});
-    $('sNo').textContent='Stage '+String(si+1).padStart(2,'0');$('sName').textContent=STAGES[si][0];runG.material.map&&(runG.material.map.offset.x=-k*1.6)}
+    $('sNo').textContent=(si+1)+'단계';$('sName').textContent=STAGES[si][0];runG.material.map&&(runG.material.map.offset.x=-k*1.6)}
   if(ci===5){const a=t*.8;wP.set(Math.sin(a)*1.5,1.6,5.4);wT.set(0,.9,0);
-    playCards.forEach((m,i)=>{const x=(i%2?1.6:-1.6)+Math.sin(T*.5+i)*.05,y=(i<2?1.9:.9);m.position.set(x,y,-.8+(i%2)*.3);m.lookAt(wP);setOp(m,fade(t,.15,.2))});anim=t<.5?'Jump':'Slide';if(t>.5)anim='Run'}
+    playCards.forEach((m,i)=>{const x=(isM?(i%2?.56:-.56):-1.8+i*.9)+Math.sin(T*.5+i)*.03,y=isM?(i<2?2.5:1.95):1.8+Math.sin(T*.7+i*1.3)*.03;m.position.set(x,y,-.8);m.scale.setScalar(isM?.78:.68);m.lookAt(wP);setOp(m,fade(t,.15,.2))});anim=t<.5?'Jump':'Slide';if(t>.5)anim='Run'}
   if(ci===6){wP.set(0,1.05,5.2);wT.set(0,1.05,0);soda.position.set(isM?-.15:-1.35,isM?0:.2,0);soda.rotation.y=-Math.PI/2+.35+Math.sin(T*.6)*.12;anim='Idle';
-    ending.position.set(isM?0:1.15,isM?2.05:1.45,-.6);ending.scale.setScalar(isM?.5:.62);ending.lookAt(wP);setOp(ending,cl(t*3))}
+    ending.position.set(isM?0:1.2,isM?1.95:1.3,-.6);ending.scale.setScalar(isM?.48:.55);ending.lookAt(wP);setOp(ending,cl(t*3))}
   const wantOff=(innerWidth>760&&ci>=1&&ci<=5)?-innerWidth*.16:0;offX+=(wantOff-offX)*Math.min(1,dt*3);
   if(Math.abs(offX)>.5)cam.setViewOffset(innerWidth,innerHeight,offX,0,innerWidth,innerHeight);else cam.clearViewOffset();
   if(isM){tmp.subVectors(wP,wT).multiplyScalar(1.25);wP.copy(wT).add(tmp)}
