@@ -180,7 +180,7 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(2.05,2.06,128),new THREE.MeshBa
 const rings=[2.6,3.3,4.2,5.4].map((r,i)=>{const m=new THREE.Mesh(new THREE.RingGeometry(r,r+.012,160),new THREE.MeshBasicMaterial({color:'#141414',transparent:true,opacity:.1-i*.018}));m.rotation.x=-Math.PI/2;m.position.y=-.17;island.add(m);return m});
 
 // 소다
-const soda=new THREE.Group();scene.add(soda);let mixer=null,acts={},cur=null,meshes=[],skel=null;
+const soda=new THREE.Group();scene.add(soda);let mixer=null,acts={},cur=null,meshes=[],skel=null,bHead=null,bNeck=null;
 function play(n,f=.3){const a=acts[n];if(!a||cur===a)return;a.reset().play();if(cur)cur.crossFadeTo(a,f,false);cur=a}
 const wire=new THREE.MeshBasicMaterial({color:'#141414',wireframe:true,transparent:true,opacity:.35,skinning:true});
 try{const bin=Uint8Array.from(atob(window.SODA_GLB||''),c=>c.charCodeAt(0)).buffer;
@@ -189,6 +189,7 @@ try{const bin=Uint8Array.from(atob(window.SODA_GLB||''),c=>c.charCodeAt(0)).buff
     soda.add(m);mixer=new THREE.AnimationMixer(m);for(const c of g.animations)acts[c.name]=mixer.clipAction(c);
     for(const n of['Perk','Jump'])if(acts[n]){acts[n].setLoop(THREE.LoopOnce);acts[n].clampWhenFinished=true}
     skel=new THREE.SkeletonHelper(m);skel.material.linewidth=2;skel.material.color.set('#9a9a9a');skel.material.depthTest=false;skel.visible=false;scene.add(skel);
+    m.traverse(o=>{if(o.isBone&&o.name==='head')bHead=o;if(o.isBone&&o.name==='neck')bNeck=o});
     play('Idle',0);got++},e=>{console.warn(e);got++})}catch(e){console.warn(e);got++}
 
 // 떠 있는 카드(그림)
@@ -207,6 +208,29 @@ const panels=STAGES.map((s,i)=>{const m=card('../art/s'+(i+1)+'/backdrop.webp',5
 // 달리는 바닥(10단계 장)
 const runG=new THREE.Mesh(new THREE.PlaneGeometry(40,2.2),new THREE.MeshStandardMaterial({map:tex('../art/s1/ground.webp',t=>{t.wrapS=THREE.RepeatWrapping;t.repeat.set(12,1)}),transparent:true,opacity:0}));
 runG.rotation.x=-Math.PI/2;runG.receiveShadow=true;scene.add(runG);
+
+// ── 마우스 따라 반응 (12-22 예주)
+const MS={x:0,y:0,tx:0,ty:0,px:-1,py:-1,last:-9,yaw:0,pitch:0};
+addEventListener('pointermove',e=>{MS.tx=e.clientX/innerWidth*2-1;MS.ty=-(e.clientY/innerHeight*2-1);MS.px=e.clientX;MS.py=e.clientY;MS.last=performance.now()},{passive:true});
+addEventListener('touchmove',e=>{const t=e.touches[0];if(!t)return;MS.tx=t.clientX/innerWidth*2-1;MS.ty=-(t.clientY/innerHeight*2-1);MS.px=t.clientX;MS.py=t.clientY;MS.last=performance.now()},{passive:true});
+document.addEventListener('mouseleave',()=>{MS.last=-9});
+const _q=new THREE.Quaternion(),_q2=new THREE.Quaternion(),_pq=new THREE.Quaternion(),_v=new THREE.Vector3(),_hp=new THREE.Vector3(),_ray=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
+function turnBone(b,D,k){if(!b)return;b.parent.getWorldQuaternion(_pq);_q2.copy(D);if(k!==1)_q2.slerp(_q.identity(),1-k);
+  const inv=_pq.clone().invert();b.quaternion.premultiply(inv.multiply(_q2).multiply(_pq))}
+function lookAtMouse(dt,T,on){
+  const idle=performance.now()-MS.last>2500;const tx=idle?Math.sin(T*.35)*.35:MS.tx,ty=idle?Math.sin(T*.5)*.12:MS.ty;
+  MS.x+=(tx-MS.x)*Math.min(1,dt*4);MS.y+=(ty-MS.y)*Math.min(1,dt*4);
+  if(!bHead||!on){MS.yaw*=.9;MS.pitch*=.9}else{
+    bHead.getWorldPosition(_hp);_ray.set(MS.x,MS.y,.5).unproject(cam).sub(cam.position).normalize();
+    const dist=_hp.distanceTo(cam.position);_v.copy(cam.position).addScaledVector(_ray,dist).sub(_hp).normalize();
+    const fw=_q.setFromAxisAngle(UP,soda.rotation.y),f=new THREE.Vector3(1,0,0).applyQuaternion(fw);
+    let yaw=Math.atan2(-( _v.z*f.x-_v.x*f.z ),_v.x*f.x+_v.z*f.z),pitch=Math.asin(Math.max(-1,Math.min(1,_v.y)));
+    yaw=Math.max(-.5,Math.min(.5,yaw));pitch=Math.max(-.3,Math.min(.4,pitch));
+    MS.yaw+=(yaw-MS.yaw)*Math.min(1,dt*6);MS.pitch+=(pitch-MS.pitch)*Math.min(1,dt*6)}
+  if(!bHead)return;
+  const side=new THREE.Vector3(0,0,1).applyAxisAngle(UP,soda.rotation.y);
+  const D=new THREE.Quaternion().setFromAxisAngle(UP,MS.yaw).multiply(new THREE.Quaternion().setFromAxisAngle(side,MS.pitch));
+  soda.updateMatrixWorld(true);turnBone(bNeck,D,.4);bNeck&&bNeck.updateMatrixWorld(true);turnBone(bHead,D,.6)}
 
 // ── 스크롤
 let target=0,prog=0;
@@ -255,16 +279,18 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
   const wantOff=0;offX+=(wantOff-offX)*Math.min(1,dt*3);
   if(Math.abs(offX)>.5)cam.setViewOffset(innerWidth,innerHeight,offX,0,innerWidth,innerHeight);else cam.clearViewOffset();
   if(isM){tmp.subVectors(wP,wT).multiplyScalar(1.25);wP.copy(wT).add(tmp)}
+  {const r=tmp.set(1,0,0).applyQuaternion(cam.quaternion);wP.addScaledVector(r,MS.x*.28).addScaledVector(UP,MS.y*.16)}
   // 카메라 부드럽게
   camP.lerp(wP,Math.min(1,dt*2.4));camT.lerp(wT,Math.min(1,dt*2.4));cam.position.copy(camP);cam.lookAt(camT);
   scene.background.lerp(bgTo,Math.min(1,dt*2));scene.fog.color.copy(scene.background);
   // 섬·바닥
-  island.visible=!runOn;island.position.copy(soda.position);runG.material.opacity+=((runOn?1:0)-runG.material.opacity)*Math.min(1,dt*4);runG.visible=runG.material.opacity>.02;
+  island.visible=!runOn;island.position.copy(soda.position);island.rotation.z+=(-MS.x*.04-island.rotation.z)*Math.min(1,dt*3);island.rotation.x+=(-MS.y*.04-island.rotation.x)*Math.min(1,dt*3);runG.material.opacity+=((runOn?1:0)-runG.material.opacity)*Math.min(1,dt*4);runG.visible=runG.material.opacity>.02;
   // 와이어(뼈대 장)
   for(const m of meshes)m.material=wireOn?wire:m.userData.mat;if(skel)skel.visible=wireOn;
   // 동작 (12-21 예주: 스크롤 멈추면 소다도 멈춤)
   if((ci===4||ci===5)&&!moving)anim='Idle';
   if(mixer){if(anim==='Jump'&&cur===acts.Jump&&!cur.isRunning())cur.reset().play();play(anim);mixer.update(dt)}
+  lookAtMouse(dt,T,ci!==3&&!(ci===4&&moving));
   // 글·HUD
   if(ci!==lastCh){lastCh=ci;document.querySelectorAll('.copy').forEach(s=>s.classList.toggle('on',+s.dataset.ch===ci));
     $('chNo').textContent=String(ci).padStart(2,'0');$('chName').textContent=c.n;
