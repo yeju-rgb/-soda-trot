@@ -85,15 +85,23 @@ nav a.play{background:var(--ink);color:#fff}
 .hz .count{position:absolute;left:28px;bottom:28px;font-size:12px;color:var(--sub)}
 .hz .count b{color:var(--ink)}
 
-/* 에셋 띠 */
-#assets{padding:18vh 0 14vh;overflow:hidden}
-.mq{display:flex;gap:56px;width:max-content;align-items:flex-end;padding:18px 0;will-change:transform}
-.mq img{height:var(--h,120px);width:auto;transition:transform .5s var(--ease),filter .5s;cursor:pointer}
-.mq img:hover{transform:translateY(-10px) scale(1.18) rotate(-3deg)}
-.mq.items img{height:150px}
+/* 에셋 도감 */
+#assets{padding:16vh 0 12vh}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 28px 22px}
+.tabs button{font:500 12px Pretendard;border:1px solid var(--line);background:#fff;color:#555;border-radius:99px;padding:7px 13px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tabs button b{font:500 11px "Helvetica Neue",Arial;color:var(--sub);margin-left:4px}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.tabs button.on b{color:#fff9}
+.dex{display:grid;grid-template-columns:repeat(10,1fr);margin:0 28px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cell{position:relative;background:#fff;aspect-ratio:1;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.cell img{width:62%;height:62%;object-fit:contain;transition:transform .6s var(--ease)}
+.cell:hover img{transform:scale(1.12) translateY(-4px)}
+.cell .nm{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--ink)}
+.cell .no{position:absolute;right:12px;top:10px;font:400 10px "Helvetica Neue",Arial;color:var(--sub)}
+.cell .pl{position:absolute;left:12px;top:10px;font-size:10px;color:var(--sub)}
+.cell.in{animation:cin .6s var(--ease) both}
+@keyframes cin{from{opacity:0;transform:translateY(16px)}}
 .bigtype{white-space:nowrap;font:800 clamp(60px,10vw,160px)/1 "Helvetica Neue",Pretendard,Arial;letter-spacing:-.05em;display:flex;gap:.4em;width:max-content;will-change:transform}
-.bigtype span:nth-child(even){color:transparent;-webkit-text-stroke:1.2px #111}
-.bigtype.blur{filter:blur(6px);opacity:.25}
+.bigtype span:nth-child(even){color:#d8d8d8}
 
 /* 10곳 */
 .stage{flex:none;width:min(720px,70vw)}
@@ -118,15 +126,20 @@ nav a.play{background:var(--ink);color:#fff}
 .cmpbox p{margin:0;font-size:13px;color:var(--sub)}
 
 /* 끝 */
-#end{height:200vh;position:relative}
-#end .st{position:sticky;top:0;height:100vh;overflow:hidden}
-#end .giant{top:46%}
-#end .cta{position:absolute;z-index:4;left:0;right:0;bottom:12vh;text-align:center}
-#end .cta p{margin:0 0 18px;font-size:14px;color:#555}
+#end{position:relative;z-index:3;background:#fff;padding:18vh 28px 0;overflow:hidden}
+#end .top{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end}
+#end .no{font:500 12px "Helvetica Neue",Arial;color:var(--sub);margin-bottom:14px}
+#end h2{margin:0 0 28px;font:600 clamp(34px,4.6vw,68px)/1.08 Pretendard;letter-spacing:-.045em}
+#end .btns{display:flex;gap:8px;flex-wrap:wrap}
+#end .shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
+#end .shot span{display:block;font-size:12px;color:var(--sub);margin-top:10px}
+#end .info{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:14vh;padding:22px 0;border-top:1px solid var(--ink)}
+#end .info div{font-size:13px;line-height:1.7}
+#end .info small{display:block;font-size:11px;color:var(--sub);margin-bottom:6px}
+#end .word{font:800 20vw/.74 "Helvetica Neue",Arial;letter-spacing:-.065em;margin:4vh 0 0;display:inline-block;white-space:nowrap;transform:translateY(8%)}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-size:14px;transition:transform .4s var(--ease)}
-.btn:hover{transform:scale(1.05)}
+.btn:hover{transform:scale(1.04)}
 .btn.line{background:#fff;color:var(--ink);border:1px solid var(--ink)}
-#end .foot{position:absolute;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;font-size:11px;color:var(--sub);z-index:4}
 
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.on{opacity:1;transform:none}
@@ -148,8 +161,9 @@ nav a.play{background:var(--ink);color:#fff}
   .panel .pics.sq img,.panel .pics.sq img.pick{width:calc(33.3% - 6px);height:auto}
   .stage{width:84vw}
   .cmpgrid{grid-template-columns:1fr;padding:0 16px;gap:40px}
-  .mq img{height:calc(var(--h,120px)*.62)}.mq.items img{height:96px}.mq{gap:32px}
-  #end .foot{left:16px;right:16px}
+  .tabs{padding:0 16px 16px;flex-wrap:nowrap;overflow-x:auto}.tabs button{flex:none}
+  .dex{grid-template-columns:repeat(3,1fr);margin:0 16px}.cell .nm{left:8px;bottom:6px;font-size:11px}.cell .pl{display:none}
+  #end{padding:14vh 16px 0}#end .top{grid-template-columns:1fr;gap:32px}#end .info{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
@@ -192,11 +206,9 @@ nav a.play{background:var(--ink);color:#fff}
 </div></section>
 
 <section id="assets" class="sec">
-  <div class="shead rv"><div><div class="no">02 — 에셋</div><h2>직접 만든 에셋 137종</h2></div><p>단계마다 장소에 맞는 장애물과 소품, 아이템을 하나씩 그렸습니다. 마우스를 올려 보세요.</p></div>
-  <div class="mq items" data-sp="-0.6">ITEMS</div>
-  <div class="mq" data-sp="0.45" style="--h:130px">ROW1</div>
-  <div class="mq" data-sp="-0.35" style="--h:105px">ROW2</div>
-  <div class="mq" data-sp="0.55" style="--h:120px">ROW3</div>
+  <div class="shead rv"><div><div class="no">02 — 에셋</div><h2>직접 만든 에셋 137종</h2></div><p>단계마다 장소에 맞는 장애물과 소품, 아이템을 하나씩 그렸습니다.</p></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="dex" id="dex"></div>
 </section>
 
 <section id="stages" class="sec hz"><div class="st">
@@ -210,22 +222,31 @@ nav a.play{background:var(--ink);color:#fff}
   <div class="cmpgrid" id="cmps"></div>
 </section>
 
-<section id="end"><div class="st">
-  <div class="giant en" aria-hidden="true"><span>HOME</span></div>
-  <div class="cta"><p>마지막 단계, 집 앞에서 소다는 언니를 만납니다.</p><a class="btn" href="../">게임 하기 ↗</a></div>
-  <div class="foot"><span>Soda Trot · 2026</span><span>기획 · 캐릭터 · 3D · 개발</span></div>
-</div></section>
+<section id="end">
+  <div class="top">
+    <div class="rv"><div class="no">05 — 집</div><h2>집 앞에서<br>언니를 만나면<br>여행이 끝납니다.</h2><div class="btns"><a class="btn" href="../">게임 하기 ↗</a><a class="btn line" href="https://yeju-rgb.github.io/portfolio/">포트폴리오로</a></div></div>
+    <div class="shot rv"><img src="img/ending.webp" alt="" loading="lazy"><span>10단계 집 앞 · 엔딩 장면</span></div>
+  </div>
+  <div class="info"><div><small>맡은 일</small>기획 · 캐릭터 · 3D · 개발</div><div><small>분량</small>10단계 · 엔딩<br>소다 동작 9개 · 에셋 137종</div><div><small>도구</small>Seedream · Meshy · Blender<br>Three.js · Claude Code</div><div><small>만든 때</small>2026</div></div>
+  <div class="word" aria-hidden="true">Soda Trot</div>
+</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="../soda_glb.js"></script>
 <script>
 const $=id=>document.getElementById(id),cl=t=>Math.min(1,Math.max(0,t)),isM=()=>innerWidth<760;
-// ── 에셋 띠 채우기
-const SP=["s1/bench.webp", "s1/bush.webp", "s1/flags.webp", "s1/forsythia.webp", "s1/railing.webp", "s1/reeds.webp", "s1/rock.webp", "s1/sign.webp", "s1/stepstones.webp", "s1/tree_big.webp", "s1/tree_small.webp", "s10/bike.webp", "s10/bin.webp", "s10/box.webp", "s10/can.webp", "s10/clothes.webp", "s10/flowerpots.webp", "s10/gate.webp", "s10/lamp.webp", "s10/leafpile.webp", "s10/mailbox.webp", "s10/persimmon.webp", "s10/pot.webp", "s10/pots.webp", "s10/shoerack.webp", "s2/bucket.webp", "s2/corn.webp", "s2/doghouse.webp", "s2/gatepost.webp", "s2/geranium.webp", "s2/hen1.webp", "s2/hen2.webp", "s2/jangdok.webp", "s2/jars.webp", "s2/laundry.webp", "s2/persimmon.webp", "s2/pyeongsang.webp", "s2/shrub.webp", "s2/slippers.webp", "s3/bee1.webp", "s3/bee2.webp", "s3/cattail.webp", "s3/fence.webp", "s3/flowers.webp", "s3/grass.webp", "s3/hat.webp", "s3/hayroll.webp", "s3/haystack.webp", "s3/plank.webp", "s3/rock.webp", "s3/signpost.webp", "s3/tree_small.webp", "s3/zelkova.webp", "s4/buoy.webp", "s4/castle.webp", "s4/crab1.webp", "s4/crab2.webp", "s4/gull1.webp", "s4/gull2.webp", "s4/lounger.webp", "s4/pail.webp", "s4/pine.webp", "s4/sandals.webp", "s4/searock.webp", "s4/shells.webp", "s4/umbrella.webp", "s4/wave.webp", "s5/ball.webp", "s5/bench.webp", "s5/bin.webp", "s5/cone.webp", "s5/cosmos.webp", "s5/cyclist.webp", "s5/hedge.webp", "s5/lamp.webp", "s5/mat.webp", "s5/pigeon1.webp", "s5/pigeon2.webp", "s5/rack.webp", "s5/shrub.webp", "s5/tree.webp", "s6/acorn.webp", "s6/bench.webp", "s6/burr.webp", "s6/ginkgo.webp", "s6/gust.webp", "s6/lamp.webp", "s6/leafpile.webp", "s6/leaves_s.webp", "s6/maple.webp", "s6/mushroom.webp", "s6/scarf.webp", "s6/squirrel1.webp", "s6/squirrel2.webp", "s6/wall.webp", "s7/basalt.webp", "s7/branch.webp", "s7/camellia.webp", "s7/crate.webp", "s7/hedge.webp", "s7/ice.webp", "s7/pine.webp", "s7/snowball.webp", "s7/snowbank.webp", "s7/snowclump.webp", "s7/snowman.webp", "s7/stonewall.webp", "s7/tangerine_tree.webp", "s7/tangerines.webp", "s8/blanket.webp", "s8/clover.webp", "s8/dandelion.webp", "s8/grass.webp", "s8/leaf.webp", "s8/mushroom.webp", "s8/stone.webp", "s8/wildflower.webp", "s9/babyblanket.webp", "s9/ball.webp", "s9/balloons.webp", "s9/basket.webp", "s9/bench.webp", "s9/branch.webp", "s9/bubbles.webp", "s9/bump.webp", "s9/bush.webp", "s9/puddle.webp", "s9/sign.webp", "s9/stroller.webp", "s9/tree.webp", "s9/tulips.webp"];
-const ITEMS=['goldbone','magnet','feather','bubble','wings_open','wings_fold'];
-function fill(el,list){const h=list.map(u=>'<img loading="lazy" src="../art/'+u+'" alt="">').join('');el.innerHTML=h+h}
-document.querySelectorAll('.mq').forEach((el,i)=>{if(el.textContent==='ITEMS'){fill(el,[...ITEMS,...ITEMS].map(n=>'items/'+n+'.webp'))}else{const r=i-1,n=Math.ceil(SP.length/3);fill(el,SP.slice(r*n,(r+1)*n))}});
+// ── 에셋 도감 (12-22 예주: 띠 → 장소별 도감)
+const DX=[["items/goldbone.webp", "왕소다 뼈", 0], ["items/magnet.webp", "자석", 0], ["items/feather.webp", "깃털", 0], ["items/wings_open.webp", "날개", 0], ["items/wings_fold.webp", "접힌 날개", 0], ["items/bubble.webp", "보호 방울", 0], ["s1/bench.webp", "벤치", 1], ["s1/bush.webp", "덤불", 1], ["s1/flags.webp", "응원 깃발", 1], ["s1/forsythia.webp", "개나리", 1], ["s1/railing.webp", "난간", 1], ["s1/reeds.webp", "갈대", 1], ["s1/rock.webp", "바위", 1], ["s1/sign.webp", "안내판", 1], ["s1/stepstones.webp", "징검다리", 1], ["s1/tree_big.webp", "벚나무", 1], ["s1/tree_small.webp", "작은 벚나무", 1], ["s2/bucket.webp", "양동이", 2], ["s2/corn.webp", "옥수수", 2], ["s2/doghouse.webp", "개집", 2], ["s2/gatepost.webp", "대문 기둥", 2], ["s2/geranium.webp", "제라늄", 2], ["s2/hen1.webp", "닭", 2], ["s2/hen2.webp", "닭 2", 2], ["s2/jangdok.webp", "장독", 2], ["s2/jars.webp", "항아리", 2], ["s2/laundry.webp", "빨래", 2], ["s2/persimmon.webp", "감나무", 2], ["s2/pyeongsang.webp", "평상", 2], ["s2/shrub.webp", "관목", 2], ["s2/slippers.webp", "고무신", 2], ["s3/bee1.webp", "꿀벌", 3], ["s3/bee2.webp", "꿀벌 2", 3], ["s3/cattail.webp", "부들", 3], ["s3/fence.webp", "울타리", 3], ["s3/flowers.webp", "들꽃", 3], ["s3/grass.webp", "풀", 3], ["s3/hat.webp", "밀짚모자", 3], ["s3/hayroll.webp", "건초 뭉치", 3], ["s3/haystack.webp", "건초 더미", 3], ["s3/plank.webp", "나무판", 3], ["s3/rock.webp", "바위", 3], ["s3/signpost.webp", "이정표", 3], ["s3/tree_small.webp", "작은 나무", 3], ["s3/zelkova.webp", "느티나무", 3], ["s4/buoy.webp", "튜브", 4], ["s4/castle.webp", "모래성", 4], ["s4/crab1.webp", "게", 4], ["s4/crab2.webp", "게 2", 4], ["s4/gull1.webp", "갈매기", 4], ["s4/gull2.webp", "갈매기 2", 4], ["s4/lounger.webp", "선베드", 4], ["s4/pail.webp", "모래 양동이", 4], ["s4/pine.webp", "소나무", 4], ["s4/sandals.webp", "샌들", 4], ["s4/searock.webp", "갯바위", 4], ["s4/shells.webp", "조개", 4], ["s4/umbrella.webp", "파라솔", 4], ["s4/wave.webp", "파도", 4], ["s5/ball.webp", "공", 5], ["s5/bench.webp", "벤치", 5], ["s5/bin.webp", "쓰레기통", 5], ["s5/cone.webp", "고깔", 5], ["s5/cosmos.webp", "코스모스", 5], ["s5/cyclist.webp", "자전거 탄 사람", 5], ["s5/hedge.webp", "생울타리", 5], ["s5/lamp.webp", "가로등", 5], ["s5/mat.webp", "돗자리", 5], ["s5/pigeon1.webp", "비둘기", 5], ["s5/pigeon2.webp", "비둘기 2", 5], ["s5/rack.webp", "자전거 거치대", 5], ["s5/shrub.webp", "관목", 5], ["s5/tree.webp", "나무", 5], ["s6/acorn.webp", "도토리", 6], ["s6/bench.webp", "벤치", 6], ["s6/burr.webp", "밤송이", 6], ["s6/ginkgo.webp", "은행나무", 6], ["s6/gust.webp", "낙엽 바람", 6], ["s6/lamp.webp", "가로등", 6], ["s6/leafpile.webp", "낙엽 더미", 6], ["s6/leaves_s.webp", "낙엽", 6], ["s6/maple.webp", "단풍나무", 6], ["s6/mushroom.webp", "버섯", 6], ["s6/scarf.webp", "목도리", 6], ["s6/squirrel1.webp", "다람쥐", 6], ["s6/squirrel2.webp", "다람쥐 2", 6], ["s6/wall.webp", "돌담", 6], ["s7/basalt.webp", "현무암", 7], ["s7/branch.webp", "나뭇가지", 7], ["s7/camellia.webp", "동백", 7], ["s7/crate.webp", "귤 상자", 7], ["s7/hedge.webp", "생울타리", 7], ["s7/ice.webp", "빙판", 7], ["s7/pine.webp", "소나무", 7], ["s7/snowball.webp", "눈덩이", 7], ["s7/snowbank.webp", "눈 둔덕", 7], ["s7/snowclump.webp", "눈 뭉치", 7], ["s7/snowman.webp", "눈사람", 7], ["s7/stonewall.webp", "돌담", 7], ["s7/tangerine_tree.webp", "귤나무", 7], ["s7/tangerines.webp", "귤", 7], ["s8/blanket.webp", "담요", 8], ["s8/clover.webp", "클로버", 8], ["s8/dandelion.webp", "민들레", 8], ["s8/grass.webp", "풀", 8], ["s8/leaf.webp", "나뭇잎", 8], ["s8/mushroom.webp", "버섯", 8], ["s8/stone.webp", "돌", 8], ["s8/wildflower.webp", "들꽃", 8], ["s9/babyblanket.webp", "아기 담요", 9], ["s9/ball.webp", "공", 9], ["s9/balloons.webp", "풍선", 9], ["s9/basket.webp", "바구니", 9], ["s9/bench.webp", "벤치", 9], ["s9/branch.webp", "나뭇가지", 9], ["s9/bubbles.webp", "비눗방울", 9], ["s9/bump.webp", "과속방지턱", 9], ["s9/bush.webp", "덤불", 9], ["s9/puddle.webp", "물웅덩이", 9], ["s9/sign.webp", "안내판", 9], ["s9/stroller.webp", "유모차", 9], ["s9/tree.webp", "나무", 9], ["s9/tulips.webp", "튤립", 9], ["s10/bike.webp", "자전거", 10], ["s10/bin.webp", "쓰레기통", 10], ["s10/box.webp", "택배 상자", 10], ["s10/can.webp", "물뿌리개", 10], ["s10/clothes.webp", "빨래", 10], ["s10/flowerpots.webp", "화분", 10], ["s10/gate.webp", "대문", 10], ["s10/lamp.webp", "가로등", 10], ["s10/leafpile.webp", "낙엽 더미", 10], ["s10/mailbox.webp", "우편함", 10], ["s10/persimmon.webp", "감나무", 10], ["s10/pot.webp", "화분", 10], ["s10/pots.webp", "화분들", 10], ["s10/shoerack.webp", "신발장", 10]];
+const PL=['아이템','동네하천길','할머니댁 마당','넓은 들판','바다 해변','한강','낙엽길','눈 오던 날 제주','냄새 맡기 구간','유모차 구간','집 앞'];
+$('tabs').innerHTML='<button data-k="-1" class="on">전체<b>'+DX.length+'</b></button>'+PL.map((n,i)=>'<button data-k="'+i+'">'+n+'<b>'+DX.filter(d=>d[2]===i).length+'</b></button>').join('');
+function showDex(k){const list=k<0?DX:DX.filter(d=>d[2]===k);
+  $('dex').innerHTML=list.map((d,i)=>'<div class="cell in" style="animation-delay:'+Math.min(i,24)*25+'ms"><img loading="lazy" src="../art/'+d[0]+'" alt="'+d[1]+'"><span class="no">'+String(i+1).padStart(3,'0')+'</span>'+(k<0?'<span class="pl">'+PL[d[2]]+'</span>':'')+'<span class="nm">'+d[1]+'</span></div>').join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));requestAnimationFrame(()=>typeof sizeHz==='function'&&sizeHz())}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDex(+b.dataset.k)});
+showDex(-1);
+function fitWord(){const w=document.querySelector('#end .word');w.style.fontSize='100px';const k=(w.parentElement.clientWidth-parseFloat(getComputedStyle(w.parentElement).paddingLeft)*2)/w.scrollWidth;w.style.fontSize=(100*k*.975)+'px'}
+addEventListener('resize',fitWord);document.fonts&&document.fonts.ready.then(fitWord);fitWord();
 // ── 10곳
 const ST=['동네하천길','할머니댁 마당','넓은 들판','바다 해변','한강','낙엽길','눈 오던 날 제주','냄새 맡기 구간','유모차 구간','집 앞'];
 $('btype').innerHTML=[...ST,...ST].map(s=>'<span>'+s+'</span>').join('');
@@ -279,19 +300,18 @@ function hz(id,trk,numEl,n){const p=prog(id),t=$(id).querySelector('.track'),w=t
 function sizeHz(){['process','stages'].forEach(id=>{const t=$(id).querySelector('.track');$(id).style.height=(t.scrollWidth-innerWidth+innerHeight*1.4)+'px'})}
 addEventListener('resize',sizeHz);addEventListener('load',sizeHz);
 
-const clock=new THREE.Clock();let mqX=[0,0,0,0];
+const clock=new THREE.Clock();
 function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta()),T=clock.elapsedTime;
   vel+=((scrollY-lastY)-vel)*.2;lastY=scrollY;const moving=Math.abs(vel)>.6;
   MS.x+=(MS.tx-MS.x)*Math.min(1,dt*3);MS.y+=(MS.ty-MS.y)*Math.min(1,dt*3);
   const doc=document.documentElement;$('prog').style.width=(scrollY/(doc.scrollHeight-innerHeight)*100)+'%';
   // 단계별 소다 자리
-  const ph=prog('hero'),pi=prog('intro'),pe=prog('end'),ri=rect('intro'),re=rect('end'),rp=rect('process');
+  const ph=prog('hero'),pi=prog('intro'),ri=rect('intro'),rp=rect('process');
   let anim='Idle';
   if(rp.top>innerHeight*.35){ // 첫 화면·소개
     if(ri.top>innerHeight*.5){G.x=0;G.y=-.05;G.ry=-.55+ph*Math.PI*1.1;G.sc=1;anim=moving?'Run':'Idle'}
     else{G.x=isM()?0:.95;G.y=isM()?-.55:-.1;G.ry=-Math.PI*.12+Math.sin(T*.3)*.08;G.sc=isM()?.7:.95;anim=pi<.55?'Sniff':'Perk';if(pi>.92)anim='Idle'}
     G.op=1}
-  else if(re.top<innerHeight*.6){G.x=0;G.y=-.1;G.ry=-.25+Math.sin(T*.5)*.15;G.sc=1;anim='Idle';G.op=1}
   else G.op=0;
   for(const k of['x','y','ry','sc'])S[k]+=(G[k]-S[k])*Math.min(1,dt*3);
   $('gl').style.opacity=G.op;
@@ -301,14 +321,10 @@ function frame(){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDel
   // 첫 화면 큰 글자
   document.querySelectorAll('#hero .giant span').forEach((s,i)=>s.style.transform='translateX('+((i?1:-1)*ph*18)+'vw)');
   $('hero').querySelector('.meta').style.opacity=1-cl(ph*3);
-  document.querySelectorAll('#end .giant span').forEach(s=>s.style.transform='scale('+(0.8+pe*.25)+')');
   // 소개 단어
   // 가로 갤러리
   hz('process',0,'pcN');hz('stages',0,'stN');
   $('btype').style.transform='translateX('+(-prog('stages')*40)+'%)';
-  // 에셋 띠 (스크롤 빠를수록 빨리)
-  document.querySelectorAll('.mq').forEach((el,i)=>{const sp=+el.dataset.sp;mqX[i]+=sp*(1+Math.abs(vel)*.25)*dt*60;const half=el.scrollWidth/2;if(half>0){mqX[i]=((mqX[i]%half)+half)%half}
-    el.style.transform='translate3d('+(-mqX[i]+(MS.x*(i%2?-14:14)))+'px,'+(MS.y*(i%2?6:-6))+'px,0)'});
   // 메뉴 표시
   let cur='';['process','assets','stages','fix'].forEach(id=>{const r=rect(id);if(r.top<innerHeight*.5&&r.bottom>innerHeight*.5)cur=id});
   document.querySelectorAll('nav a[data-s]').forEach(a=>a.classList.toggle('on',a.dataset.s===cur));
