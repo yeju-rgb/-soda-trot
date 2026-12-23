@@ -181,6 +181,44 @@ nav a.play{background:var(--ink);color:#fff}
 }
 @media(max-width:400px){.dex{grid-template-columns:repeat(2,1fr)}#intro p.big{font-size:23px}.shead h2{font-size:28px}#end h2{font-size:32px}.panel .pn{font-size:48px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+/* 12-23 타이포 정리: Pretendard 하나, 굵기 400·600, 크기 12·15·20·32·56, 한글 자간 -2%, 큰 글자는 첫 화면만 */
+:root{--sub:#666;--f:Pretendard,system-ui,sans-serif}
+body{font:400 15px/1.65 var(--f)}
+.en,.logo,.giant,.shead .no,.panel .pn,.tabs button b,.cell .no,.stage .row span,#end .no,#intro .facts b{font-family:var(--f)!important;letter-spacing:-.02em}
+header{padding:14px 28px;background:#ffffffeb;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);pointer-events:auto}
+nav{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.logo{font:600 15px/1 var(--f)}
+#load b{font:600 20px/1 var(--f)}#load .row{font-size:12px}
+.giant{font:600 16vw/.8 var(--f);letter-spacing:-.05em;color:#111;-webkit-text-stroke:0;top:15vh;transform:translate(-50%,0)}
+#hero .meta{font-size:15px}#hero .meta b{font:600 20px/1.4 var(--f);letter-spacing:-.02em}#hero .hint{font-size:12px}
+#intro p.big{font:600 32px/1.45 var(--f);letter-spacing:-.02em;max-width:min(640px,46vw)}
+#intro .facts b{font:600 32px/1 var(--f)}#intro .facts div{font-size:12px}
+.shead .no,#end .no{font:600 12px/1 var(--f);color:var(--sub);margin-bottom:14px}
+.shead h2{font:600 56px/1.15 var(--f);letter-spacing:-.02em}
+.shead p{font-size:15px;max-width:360px;color:var(--sub)}
+.panel{grid-template-columns:240px auto}
+.panel .pn{font:600 12px/1 var(--f);color:var(--sub)}
+.panel h3{margin:12px 0 8px;font:600 20px/1.35 var(--f);letter-spacing:-.02em}
+.panel .d{font-size:15px;line-height:1.6;color:var(--sub)}
+.hz .count,.panel .pics .cap{font-size:12px}
+.tabs button{font:400 12px var(--f)}.tabs button b{font:400 12px var(--f)}
+.cell .nm,.cell .no,.cell .pl{font:400 12px/1.2 var(--f)}
+.stage .row b{font:600 20px var(--f);letter-spacing:-.02em}.stage .row span{font:400 12px var(--f)}
+.cmp .t{font-size:12px}
+.cmpbox h3{margin:16px 0 4px;font:600 20px/1.35 var(--f);letter-spacing:-.02em}.cmpbox p{font-size:15px;color:var(--sub)}
+#end h2{font:600 56px/1.2 var(--f);letter-spacing:-.02em}
+#end .shot span{font-size:12px}
+#end .info{padding:24px 0 8vh}#end .info div{font-size:15px}#end .info small{font-size:12px}
+.btn{font-size:15px}
+#btypeWrap,#end .word{display:none}
+@media(max-width:760px){
+  header{padding:12px 16px}
+  #intro p.big{font-size:20px;max-width:none}#intro .facts b{font-size:32px}
+  .shead h2,#end h2{font-size:32px}
+}
+@media(max-width:1100px) and (min-width:761px){.shead h2,#end h2{font-size:32px}}
+@media(max-width:1100px) and (orientation:portrait){.giant{font-size:16.5vw;top:16vh}}
+@media(max-width:400px){#intro p.big{font-size:20px}.shead h2,#end h2{font-size:32px}}
 </style>
 </head>
 <body>
@@ -227,7 +265,7 @@ nav a.play{background:var(--ink);color:#fff}
 </section>
 
 <section id="stages" class="sec hz"><div class="st">
-  <div style="overflow:hidden;margin-bottom:4vh"><div class="bigtype" id="btype"></div></div>
+  <div id="btypeWrap" style="overflow:hidden;margin-bottom:4vh"><div class="bigtype" id="btype"></div></div>
   <div class="track" id="stTrack"></div>
   <div class="count"><b id="stN">01</b> / 10</div>
 </div></section>
@@ -260,12 +298,12 @@ function showDex(k){const list=k<0?DX:DX.filter(d=>d[2]===k);
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));requestAnimationFrame(()=>typeof sizeHz==='function'&&sizeHz())}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDex(+b.dataset.k)});
 showDex(-1);
-function fitWord(){const w=document.querySelector('#end .word');w.style.fontSize='100px';const k=(w.parentElement.clientWidth-parseFloat(getComputedStyle(w.parentElement).paddingLeft)*2)/w.scrollWidth;w.style.fontSize=(100*k*.975)+'px'}
+function fitWord(){return;const w=document.querySelector('#end .word');w.style.fontSize='100px';const k=(w.parentElement.clientWidth-parseFloat(getComputedStyle(w.parentElement).paddingLeft)*2)/w.scrollWidth;w.style.fontSize=(100*k*.975)+'px'}
 addEventListener('resize',fitWord);document.fonts&&document.fonts.ready.then(fitWord);fitWord();
 // ── 10곳
 const ST=['동네하천길','할머니댁 마당','넓은 들판','바다 해변','한강','낙엽길','눈 오던 날 제주','냄새 맡기 구간','유모차 구간','집 앞'];
 $('btype').innerHTML=[...ST,...ST].map(s=>'<span>'+s+'</span>').join('');
-$('stTrack').innerHTML='<div class="shead" style="flex:none;width:min(360px,70vw);flex-direction:column;align-items:flex-start;padding:0"><div class="no">03 — 장소</div><h2>소다가 다니던<br>10곳</h2><p style="margin-top:16px">실제로 산책하던 곳을 봄부터 겨울 순서로 놓았습니다.</p></div>'+ST.map((s,i)=>'<div class="stage"><img loading="lazy" src="img/stage'+String(i+1).padStart(2,'0')+'.webp" alt=""><div class="row"><b>'+s+'</b><span>'+String(i+1).padStart(2,'0')+'</span></div></div>').join('');
+$('stTrack').innerHTML='<div class="shead" style="flex:none;width:min(360px,70vw);flex-direction:column;align-items:flex-start;padding:0"><div class="no">03 — 장소</div><h2>소다가<br>다니던 10곳</h2><p style="margin-top:16px">실제로 산책하던 곳을 봄부터 겨울 순서로 놓았습니다.</p></div>'+ST.map((s,i)=>'<div class="stage"><img loading="lazy" src="img/stage'+String(i+1).padStart(2,'0')+'.webp" alt=""><div class="row"><b>'+s+'</b><span>'+String(i+1).padStart(2,'0')+'</span></div></div>').join('');
 // ── 고친 것 (전·후 끌어서 비교)
 const FX=[['duck','엎드릴 때 하네스가 깨짐','뼈대 가중치를 다시 나눴습니다.',''],['hug','안기는 장면에서 둘이 겹침','자세와 위치를 다시 잡았습니다.',''],['sniff','킁킁할 때 발이 땅에 박힘','발 높이를 재서 다시 맞췄습니다.','full'],['pigeon','비둘기 그림체가 혼자 사실적','게임 그림체에 맞게 단순하게 바꿨습니다.',''],['map','단계 선택이 밋밋함','그림 지도로 바꿨습니다.',''],['bubble','보호 방울이 찌그러져 보임','동그란 방울로 다시 그렸습니다.','full']];
 const SRC={map:['map','map2'],bubble:['item_bubble','shield_round']};
