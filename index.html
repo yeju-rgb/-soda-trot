@@ -111,6 +111,8 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 #stars i{font-size:clamp(16px,8cqh,44px)}#stars{margin:0}
 #clear button{font-size:clamp(11px,3.8cqh,18px);min-height:clamp(28px,10cqh,52px);padding:0 clamp(10px,3.5cqh,24px);border-radius:clamp(9px,3cqh,16px);margin-top:clamp(3px,1.2cqh,6px)}
 #clear small{font-size:clamp(9px,2.8cqh,13px);margin-top:clamp(2px,1.4cqh,8px)}
+/* 12-23: 마지막 단계 도착 카드가 작은 창에서 언니를 가려서 폭을 좁힘 */
+@container (orientation:landscape){#clear.home .card{max-width:min(94%,31cqw)}}
 #pauseM .card{padding:clamp(6px,3cqh,16px) clamp(10px,4cqh,24px);max-height:96cqh;overflow-y:auto}
 #pauseM b{font-size:clamp(15px,6cqh,26px);margin-bottom:clamp(2px,1.6cqh,10px)}
 #pauseM button{min-height:clamp(26px,9cqh,44px);font-size:clamp(10px,3.5cqh,15px);padding:0 clamp(8px,3cqh,16px);border-radius:clamp(8px,3cqh,14px)}
@@ -333,7 +335,7 @@ header{align-items:center!important;justify-content:space-between;padding:16px 1
     </div></div>
     <div id="clear" hidden><div class="card"><b id="clearTitle"></b><span id="story"></span><div id="stars"></div><span id="clearTxt"></span><button id="again" type="button">다시 달리기</button><button id="next" type="button" hidden>다음 단계</button><small id="nextTxt"></small></div></div>
   </div>
-  <div id="pad"><button id="jump" type="button">점프</button><button id="slide" type="button">엎드리기</button></div>
+  <div id="pad"><button id="slide" type="button">엎드리기</button><button id="jump" type="button">점프</button></div>
   <p class="keys pcOnly2"><span><kbd>Space</kbd> 점프</span><span><kbd>↓</kbd> 엎드리기 (누르고 있기)</span><span><kbd>P</kbd> 일시정지</span><span><kbd>M</kbd> 소리</span></p>
   <p class="rotate">폰을 <b>가로로 돌리고</b> 「전체화면」을 누르면 더 크게 할 수 있어요.</p>
   <section class="help">
@@ -729,12 +731,13 @@ window.claude?.hot?.snapshot?.(()=>({treats:S.treats}));
 const SPEED=C.speed,G=-22; // 1단계 5(12-18 예주: 4.2→5) · 2단계 5.5
 const $=id=>document.getElementById(id);
 // 12-18: 일부 폰 브라우저(앱 안 브라우저)가 포인터 신호를 안 넘겨서 터치 신호도 같이 받음
-let lastT=0,lastP=0;const viaTouch=e=>e.pointerType==='touch'&&Date.now()-lastT<700,pTouch=e=>{if(e.pointerType==='touch')lastP=Date.now()},tDup=()=>Date.now()-lastP<700;
+// 12-22: 손가락은 터치 신호로만 받음(예전엔 0.7초 안에 다시 누르면 중복으로 보고 무시해서 두 번 점프가 안 먹었음)
+const HAS_T='ontouchstart' in window;let lastT=0;const viaTouch=e=>e.pointerType==='touch'&&HAS_T,pTouch=()=>{},tDup=()=>false;
 function press(el,down,up){let on=false;
   const d=(e,x)=>{if(e.cancelable)e.preventDefault();e.stopPropagation();if(on)return;on=true;el.classList.add('on');down(x)};
   const u=e=>{if(!on)return;on=false;el.classList.remove('on');if(up)up()};
   el.addEventListener('touchstart',e=>{lastT=Date.now();if(tDup()){if(e.cancelable)e.preventDefault();e.stopPropagation();return}d(e,e.changedTouches[0].clientX)},{passive:false});
-  for(const ev of['touchend','touchcancel'])el.addEventListener(ev,e=>{lastT=Date.now();if(e.cancelable)e.preventDefault();if(!e.touches.length)u(e)},{passive:false});
+  for(const ev of['touchend','touchcancel'])el.addEventListener(ev,e=>{lastT=Date.now();if(e.cancelable)e.preventDefault();if(!e.targetTouches.length)u(e)},{passive:false});
   el.addEventListener('pointerdown',e=>{if(viaTouch(e)){e.stopPropagation();return}pTouch(e);try{el.setPointerCapture(e.pointerId)}catch(x){}d(e,e.clientX)});
   for(const ev of['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,e=>{if(!viaTouch(e))u(e)});
   el.addEventListener('click',e=>e.stopPropagation())}
@@ -794,9 +797,9 @@ $('mGo').addEventListener('click',e=>{e.stopPropagation();if(!mOpen[mSel])return
 drawStages();
 $('startTxt').innerHTML='<i class="pcOnly" style="font-style:normal">폰: 오른쪽 탭 점프 · 왼쪽 꾹 엎드리기 · PC: 스페이스 점프 · ↓ 엎드리기</i>';
 $('helpTxt').textContent=C.help;$('light').style.background=SN===5?'radial-gradient(ellipse at 55% 20%,#ffb46a99,#0000 60%)':'radial-gradient(ellipse at 12% 0%,#fff0c888,#0000 55%)';$('clearTitle').textContent=C.title;$('story').textContent=C.story;
-if(TEST)$('openAll').hidden=true;
+if(TEST)$('openAll').hidden=true;$('skip').hidden=true; // 12-23 예주: 포폴용으로 단계는 다 열어 두고 확인용 버튼은 숨김
 $('openAll').addEventListener('click',e=>{e.stopPropagation();try{localStorage.setItem('sodaTrot.open','1')}catch(x){}drawStages()});
-$('next').addEventListener('click',e=>{e.stopPropagation();go(SN+1)});
+$('next').addEventListener('click',e=>{e.stopPropagation();go(SN>=LAST?SN:SN+1)});
 // 확인용: 플레이 없이 끝 바로 앞에서 시작(간식은 다 먹은 걸로). 주소 끝에 #end 를 붙여도 됨
 function skipToEnd(){begin(true);S.run=true;for(const o of obst)if(o.userData.hen)o.userData.gone=1;S.x=COURSE-7;camX=S.x+2.6;S.got=S.treats=TOTAL;$('treats').textContent='간식 '+S.treats}
 $('skip').addEventListener('click',e=>{e.stopPropagation();skipToEnd()});
@@ -960,7 +963,7 @@ function frame(now){
     if(u.mv==='pigeon'){if(!u.fly&&ox-front<3.2){u.fly=1;u.kind='flags';u.x0=-.3;u.x1=.4;u.over=1.9;o.material=PM.pigeon2}
       if(u.fly){o.position.y=Math.min(.7,o.position.y+1.8*dt);o.position.x-=2*dt}}
     const hk2=u.mv&&u.mv!=='bike'?u.mv:hk;
-    if(dx<4.5&&dx>3&&!S.hint[hk2]){S.hint[hk2]=1;const ht=u.splash?{gap:texPuddle}:{hen:texHen,tall:texDouble,long:texLong,deck:texUp,rock:texJump,flags:texDuck,gap:texCreek,bee:texBee,roll:texRoll,ball:texRoll,wave:texWave,crab:texJump,gull:texDuck,pigeon:texDuck}[hk2];if(ht)pop(ht,ox,2.4,1.3)}
+    if(dx<4.5&&dx>3&&!S.hint[hk2]){S.hint[hk2]=1;const ht=u.splash?texPuddle:{hen:texHen,tall:texDouble,long:texLong,deck:texUp,rock:texJump,flags:texDuck,gap:texCreek,bee:texBee,roll:texRoll,ball:texRoll,wave:texWave,crab:texJump,gull:texDuck,pigeon:texDuck}[hk2];if(ht)pop(ht,ox,2.4,1.3)}
     if(k==='ice'){if(!u.hit&&Math.abs(S.x+.3-ox)<.9&&S.y<.05){u.hit=1;S.slip=1.1;GF.slip();pop(texSlip,S.x+.8,1.9,1.1)}continue}
     if(S.power==='wing'&&S.y>.25)continue; // 날개로 날고 있으면 안 걸림
     if(k==='gap'&&!u.hit&&Math.abs(S.x-ox)<u.w&&S.y<.03){u.hit=1;for(let i=0;i<12;i++)mote(S.x+.3,.15,.2,{dust:1,life:.6,vx:(Math.random()-.5)*2,vy:1.5+Math.random()*2,s:.18,grow:1});
@@ -991,7 +994,7 @@ function frame(now){
     if(Math.floor(t0/.35)!==Math.floor(S.at/.35)&&S.at<3&&FINAL)pop(texHeart,S.x+.3+Math.random()*.6,1.3+Math.random()*.4,.9);
     if(S.at>(FINAL?3.4:.3)){const pc=S.got/TOTAL,st=1+(pc>=.5)+(pc>=.8); // 별: 도착 1 · 간식 50% 2 · 80% 3
       best[SN]=Math.max(best[SN]||0,st);try{localStorage.setItem('sodaTrot.stars',JSON.stringify(best))}catch(e){}
-      $('next').hidden=SN>=LAST;$('nextTxt').textContent=SN>=LAST?'소다의 여행 끝 · 끝까지 함께 달려줘서 고마워요':'';
+      $('next').hidden=false;$('clear').classList.toggle('home',SN>=LAST);$('next').textContent=SN>=LAST?'지도 보기':'다음 단계';$('nextTxt').textContent=SN>=LAST?'소다의 여행 끝 · 끝까지 함께 달려줘서 고마워요':'';
       $('stars').innerHTML=[0,1,2].map(i=>'<i class="'+(i<st?'on':'')+'" style="animation-delay:'+(.45+i*.28)+'s">★</i>').join('');$('clearTxt').textContent='간식 '+S.got+' / '+TOTAL+'개';$('clear').hidden=false}}
   for(const m of petals){const u=m.userData;m.position.x+=(u.vx+Math.sin(S.t*u.sp+u.ph)*.25)*dt;m.position.y+=u.vy*dt;m.rotation.set(S.t*u.sp,S.t*u.sp*.7,u.ph);
     if(m.position.y<0||m.position.x<camX-12){m.position.set(camX+(Math.random()-.3)*22,4+Math.random()*2,-3+Math.random()*5)}}
