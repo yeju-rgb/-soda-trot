@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Soda Trot — 만든 과정</title>
-<meta name="description" content="반려견 소다가 언니를 찾아 달리는 3D 러너 게임, 사진부터 게임까지 만든 과정">
+<title>Soda Run — 만든 과정</title>
+<meta name="description" content="간식을 먹을수록 길어지는 소다런. 반려견 사진부터 3D 캐릭터, 공원 그래픽과 게임 모션까지 만든 과정">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#fff;--ink:#111;--sub:#8a8a8a;--line:#11111518;--ease:cubic-bezier(.2,.7,.1,1)}
@@ -219,26 +219,34 @@ nav{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-fil
 @media(max-width:1100px) and (min-width:761px){.shead h2,#end h2{font-size:32px}}
 @media(max-width:1100px) and (orientation:portrait){.giant{font-size:16.5vw;top:16vh}}
 @media(max-width:400px){#intro p.big{font-size:20px}.shead h2,#end h2{font-size:32px}}
+/* Current game captures: reuse the gallery structure at a readable size. */
+#assets .dex{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border:0}
+#assets .cell{aspect-ratio:16/11;border:0;display:block;padding-bottom:32px;background:#fff}
+#assets .cell img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+#assets .cell:hover img{transform:none}#assets .cell .no,#assets .cell .pl{display:none}
+#assets .cell .nm{left:0;bottom:4px;font-size:12px}
+#end .shot video{display:block;width:100%;height:auto}
+@media(max-width:760px){#assets .dex{grid-template-columns:1fr;gap:24px}}
 </style>
 </head>
 <body>
-<div id="load"><div class="in"><b id="pct">0%</b><div class="bar"><i id="pbar"></i></div><div class="row"><span>소다 불러오는 중</span><span>Soda Trot</span></div></div></div>
+<div id="load"><div class="in"><b id="pct">0%</b><div class="bar"><i id="pbar"></i></div><div class="row"><span>소다 불러오는 중</span><span>Soda Run</span></div></div></div>
 <div id="prog"></div>
 <header>
-  <a class="logo" href="#hero"><img src="../art/ui/soda_face.webp" alt="">Soda Trot</a>
-  <nav><a href="#process" data-s="process">과정</a><a href="#assets" data-s="assets">에셋</a><a href="#stages" data-s="stages">10곳</a><a href="#fix" data-s="fix">고친 것</a><a class="play" href="../">게임 하기 ↗</a></nav>
+  <a class="logo" href="#hero"><img src="../art/ui/soda_face.webp" alt="">Soda Run</a>
+  <nav><a href="#process" data-s="process">과정</a><a href="#assets" data-s="assets">화면</a><a href="#stages" data-s="stages">4개 배경</a><a href="#fix" data-s="fix">고친 것</a><a class="play" href="../run/">게임 하기 ↗</a></nav>
 </header>
 <canvas id="gl"></canvas>
 
 <section id="hero"><div class="st">
-  <div class="giant en" aria-hidden="true"><span>SODA</span> <span>TROT</span></div>
-  <div class="meta"><div><b>반려견 소다가 언니를 찾아 달리는 3D 러너</b>사진 한 장에서 시작해 캐릭터·3D·게임까지 혼자 만들었습니다.</div><div class="hint"><i></i>아래로</div></div>
+  <div class="giant en" aria-hidden="true"><span>SODA</span> <span>RUN</span></div>
+  <div class="meta"><div><b>간식을 먹을수록 길어지는 3D 러너, 소다런</b>사진 한 장에서 시작해 캐릭터·3D·게임까지 혼자 만들었습니다.</div><div class="hint"><i></i>아래로</div></div>
 </div></section>
 
 <section id="intro"><div class="st"><div>
   <div class="k">소개</div>
-  <p class="big" id="say">소다는 언니의 냄새를 따라 길을 나섭니다. 산책하던 동네 하천에서 시작해 할머니 댁, 바다, 눈 오던 제주를 지나 집 앞에서 언니를 만납니다.</p>
-  <div class="facts"><div><b class="en">10</b>단계</div><div><b class="en">9</b>소다 동작</div><div><b class="en">137</b>직접 만든 에셋</div></div>
+  <p class="big" id="say">간식을 먹으면 소다의 몸이 길어집니다. 길어진 꼬리와 장애물을 피하고, 뒤쫓는 청소기에서 달아납니다. 네 가지 산책길에서 얼마나 오래 달릴 수 있을까요?</p>
+  <div class="facts"><div><b class="en">4</b>산책 배경</div><div><b class="en">3</b>달리기 · 점프 · 엎드리기</div><div><b class="en">∞</b>길어지는 러너</div></div>
 </div></div></section>
 
 <section id="process" class="sec hz"><div class="st">
@@ -248,18 +256,18 @@ nav{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-fil
       <div class="pics"><img src="img/photo1.webp" alt=""><img src="img/photo2.webp" alt=""></div></div>
     <div class="panel"><div><div class="pn en">02</div><h3>그림체 시안 5개</h3><p class="d">3D로 옮기기 좋은 2번을 골랐습니다.</p></div>
       <div class="pics sq"><img src="img/draft1.webp" alt=""><img class="pick" src="img/draft2.webp" alt=""><img src="img/draft3.webp" alt=""><img src="img/draft4.webp" alt=""><img src="img/draft5.webp" alt=""></div></div>
-    <div class="panel"><div><div class="pn en">03</div><h3>4방향 그림</h3><p class="d">3D 모델용으로 앞·옆·뒤를 그리고, 언니도 같은 그림체로 만들었습니다.</p></div>
-      <div class="pics" style="flex-direction:column;align-items:flex-start"><img class="wide" src="img/turnaround.webp" alt=""><img class="wide" src="img/unni_turn.webp" alt="" style="width:min(460px,40vw)!important"></div></div>
-    <div class="panel"><div><div class="pn en">04</div><h3>3D 모델 · 뼈대</h3><p class="d">블렌더에서 네 발 뼈대를 직접 짜고 동작 9개를 만들었습니다.</p></div>
+    <div class="panel"><div><div class="pn en">03</div><h3>4방향 그림</h3><p class="d">소다의 얼굴과 하네스가 이어지도록 앞·옆·뒤 모습을 정리했습니다.</p></div>
+      <div class="pics" style="flex-direction:column;align-items:flex-start"><img class="wide" src="img/turnaround.webp" alt=""></div></div>
+    <div class="panel"><div><div class="pn en">04</div><h3>3D 모델 · 뼈대</h3><p class="d">Blender에서 만든 뼈대를 연결하고, 게임 안에서 달리기·점프·엎드리기를 다듬었습니다.</p></div>
       <div class="pics"><img src="img/3d_v2.webp" alt=""><img src="img/blender.webp" alt=""></div></div>
-    <div class="panel"><div><div class="pn en">05</div><h3>게임 연출</h3><p class="d">단계 끝에서 킁킁 냄새를 맡고 언니의 물건을 찾습니다.</p></div>
-      <div class="pics"><img src="img/scentwalk.webp" alt=""><img src="img/found.webp" alt=""></div></div>
+    <div class="panel"><div><div class="pn en">05</div><h3>게임 연출</h3><p class="d">길어지는 몸과 꼬리, 장애물 회피와 청소기 추격을 한 판의 플레이로 연결했습니다.</p></div>
+      <div class="pics"><img src="img/run_play.webp" alt="소다런 공원 달리기"><img src="img/run_jump.webp" alt="소다런 점프 동작"></div></div>
   </div>
   <div class="count"><b id="pcN">01</b> / 05</div>
 </div></section>
 
 <section id="assets" class="sec">
-  <div class="shead rv"><div><div class="no">02 — 에셋</div><h2>직접 만든 에셋 137종</h2></div><p>단계마다 장소에 맞는 장애물과 소품, 아이템을 하나씩 그렸습니다.</p></div>
+  <div class="shead rv"><div><div class="no">02 — 화면</div><h2>지금의 소다런</h2></div><p>실제 게임의 시작 화면과 공원 플레이, 점프 동작입니다.</p></div>
   <div class="tabs" id="tabs"></div>
   <div class="dex" id="dex"></div>
 </section>
@@ -267,46 +275,47 @@ nav{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-fil
 <section id="stages" class="sec hz"><div class="st">
   <div id="btypeWrap" style="overflow:hidden;margin-bottom:4vh"><div class="bigtype" id="btype"></div></div>
   <div class="track" id="stTrack"></div>
-  <div class="count"><b id="stN">01</b> / 10</div>
+  <div class="count"><b id="stN">01</b> / 04</div>
 </div></section>
 
 <section id="fix" class="sec">
-  <div class="shead rv"><div><div class="no">04 — 고친 것</div><h2>직접 해 보며 고친 것</h2></div><p>가운데 선을 좌우로 끌면 고치기 전과 후를 비교할 수 있습니다.</p></div>
+  <div class="shead rv"><div><div class="no">04 — 고친 것</div><h2>직접 해 보며 고친 것</h2></div><p>이전 Soda Trot에서 현재 소다런으로 바뀐 화면입니다. 가운데 선을 끌어 비교할 수 있습니다.</p></div>
   <div class="cmpgrid" id="cmps"></div>
 </section>
 
 <section id="end">
   <div class="top">
-    <div class="rv"><div class="no">05 — 집</div><h2>집 앞에서<br>언니를 만나면<br>여행이 끝납니다.</h2><div class="btns"><a class="btn" href="../">게임 하기 ↗</a><a class="btn line" href="https://yeju-rgb.github.io/portfolio/">포트폴리오로</a></div></div>
-    <div class="shot rv"><img src="img/ending.webp" alt="" loading="lazy"><span>10단계 집 앞 · 엔딩 장면</span></div>
+    <div class="rv"><div class="no">05 — 플레이</div><h2>얼마나 길게,<br>얼마나 멀리<br>달릴 수 있을까요.</h2><div class="btns"><a class="btn" href="../run/">게임 하기 ↗</a><a class="btn line" href="https://yeju-rgb.github.io/portfolio/">포트폴리오로</a></div></div>
+    <div class="shot rv"><video controls muted playsinline preload="none" poster="img/run_play.webp" src="img/run_motion.webm" aria-label="현재 소다런 플레이 모션 영상"></video><span>현재 소다런 · 공원 플레이 모션 · 소리 없는 영상</span></div>
   </div>
-  <div class="info"><div><small>맡은 일</small>기획 · 캐릭터 · 3D · 개발</div><div><small>분량</small>10단계 · 엔딩<br>소다 동작 9개 · 에셋 137종</div><div><small>도구</small>Seedream · Meshy · Blender<br>Three.js · Claude Code</div><div><small>만든 때</small>2026</div></div>
-  <div class="word" aria-hidden="true">Soda Trot</div>
+  <div class="info"><div><small>맡은 일</small>기획 · 캐릭터 · 3D · 개발</div><div><small>구성</small>무한 러너 · 4개 배경<br>몸 길이 성장 · 꼬리 회피 · 청소기 추격</div><div><small>도구</small>Seedream · Meshy · Blender<br>Three.js · Claude Code · Codex</div><div><small>만든 때</small>2026</div></div>
+  <div class="word" aria-hidden="true">Soda Run</div>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
-<script src="../soda_glb.js"></script>
+<script src="../run/lib/three.min.js"></script>
+<script src="../run/lib/GLTFLoader.js"></script>
+<script src="../run/lib/soda_glb.js"></script>
 <script>
 const $=id=>document.getElementById(id),cl=t=>Math.min(1,Math.max(0,t)),isM=()=>innerWidth<760||innerHeight>innerWidth*1.1;
 // ── 에셋 도감 (12-22 예주: 띠 → 장소별 도감)
-const DX=[["items/goldbone.webp", "왕소다 뼈", 0], ["items/magnet.webp", "자석", 0], ["items/feather.webp", "깃털", 0], ["items/wings_open.webp", "날개", 0], ["items/wings_fold.webp", "접힌 날개", 0], ["items/bubble.webp", "보호 방울", 0], ["s1/bench.webp", "벤치", 1], ["s1/bush.webp", "덤불", 1], ["s1/flags.webp", "응원 깃발", 1], ["s1/forsythia.webp", "개나리", 1], ["s1/railing.webp", "난간", 1], ["s1/reeds.webp", "갈대", 1], ["s1/rock.webp", "바위", 1], ["s1/sign.webp", "안내판", 1], ["s1/stepstones.webp", "징검다리", 1], ["s1/tree_big.webp", "벚나무", 1], ["s1/tree_small.webp", "작은 벚나무", 1], ["s2/bucket.webp", "양동이", 2], ["s2/corn.webp", "옥수수", 2], ["s2/doghouse.webp", "개집", 2], ["s2/gatepost.webp", "대문 기둥", 2], ["s2/geranium.webp", "제라늄", 2], ["s2/hen1.webp", "닭", 2], ["s2/hen2.webp", "닭 2", 2], ["s2/jangdok.webp", "장독", 2], ["s2/jars.webp", "항아리", 2], ["s2/laundry.webp", "빨래", 2], ["s2/persimmon.webp", "감나무", 2], ["s2/pyeongsang.webp", "평상", 2], ["s2/shrub.webp", "관목", 2], ["s2/slippers.webp", "고무신", 2], ["s3/bee1.webp", "꿀벌", 3], ["s3/bee2.webp", "꿀벌 2", 3], ["s3/cattail.webp", "부들", 3], ["s3/fence.webp", "울타리", 3], ["s3/flowers.webp", "들꽃", 3], ["s3/grass.webp", "풀", 3], ["s3/hat.webp", "밀짚모자", 3], ["s3/hayroll.webp", "건초 뭉치", 3], ["s3/haystack.webp", "건초 더미", 3], ["s3/plank.webp", "나무판", 3], ["s3/rock.webp", "바위", 3], ["s3/signpost.webp", "이정표", 3], ["s3/tree_small.webp", "작은 나무", 3], ["s3/zelkova.webp", "느티나무", 3], ["s4/buoy.webp", "튜브", 4], ["s4/castle.webp", "모래성", 4], ["s4/crab1.webp", "게", 4], ["s4/crab2.webp", "게 2", 4], ["s4/gull1.webp", "갈매기", 4], ["s4/gull2.webp", "갈매기 2", 4], ["s4/lounger.webp", "선베드", 4], ["s4/pail.webp", "모래 양동이", 4], ["s4/pine.webp", "소나무", 4], ["s4/sandals.webp", "샌들", 4], ["s4/searock.webp", "갯바위", 4], ["s4/shells.webp", "조개", 4], ["s4/umbrella.webp", "파라솔", 4], ["s4/wave.webp", "파도", 4], ["s5/ball.webp", "공", 5], ["s5/bench.webp", "벤치", 5], ["s5/bin.webp", "쓰레기통", 5], ["s5/cone.webp", "고깔", 5], ["s5/cosmos.webp", "코스모스", 5], ["s5/cyclist.webp", "자전거 탄 사람", 5], ["s5/hedge.webp", "생울타리", 5], ["s5/lamp.webp", "가로등", 5], ["s5/mat.webp", "돗자리", 5], ["s5/pigeon1.webp", "비둘기", 5], ["s5/pigeon2.webp", "비둘기 2", 5], ["s5/rack.webp", "자전거 거치대", 5], ["s5/shrub.webp", "관목", 5], ["s5/tree.webp", "나무", 5], ["s6/acorn.webp", "도토리", 6], ["s6/bench.webp", "벤치", 6], ["s6/burr.webp", "밤송이", 6], ["s6/ginkgo.webp", "은행나무", 6], ["s6/gust.webp", "낙엽 바람", 6], ["s6/lamp.webp", "가로등", 6], ["s6/leafpile.webp", "낙엽 더미", 6], ["s6/leaves_s.webp", "낙엽", 6], ["s6/maple.webp", "단풍나무", 6], ["s6/mushroom.webp", "버섯", 6], ["s6/scarf.webp", "목도리", 6], ["s6/squirrel1.webp", "다람쥐", 6], ["s6/squirrel2.webp", "다람쥐 2", 6], ["s6/wall.webp", "돌담", 6], ["s7/basalt.webp", "현무암", 7], ["s7/branch.webp", "나뭇가지", 7], ["s7/camellia.webp", "동백", 7], ["s7/crate.webp", "귤 상자", 7], ["s7/hedge.webp", "생울타리", 7], ["s7/ice.webp", "빙판", 7], ["s7/pine.webp", "소나무", 7], ["s7/snowball.webp", "눈덩이", 7], ["s7/snowbank.webp", "눈 둔덕", 7], ["s7/snowclump.webp", "눈 뭉치", 7], ["s7/snowman.webp", "눈사람", 7], ["s7/stonewall.webp", "돌담", 7], ["s7/tangerine_tree.webp", "귤나무", 7], ["s7/tangerines.webp", "귤", 7], ["s8/blanket.webp", "담요", 8], ["s8/clover.webp", "클로버", 8], ["s8/dandelion.webp", "민들레", 8], ["s8/grass.webp", "풀", 8], ["s8/leaf.webp", "나뭇잎", 8], ["s8/mushroom.webp", "버섯", 8], ["s8/stone.webp", "돌", 8], ["s8/wildflower.webp", "들꽃", 8], ["s9/babyblanket.webp", "아기 담요", 9], ["s9/ball.webp", "공", 9], ["s9/balloons.webp", "풍선", 9], ["s9/basket.webp", "바구니", 9], ["s9/bench.webp", "벤치", 9], ["s9/branch.webp", "나뭇가지", 9], ["s9/bubbles.webp", "비눗방울", 9], ["s9/bump.webp", "과속방지턱", 9], ["s9/bush.webp", "덤불", 9], ["s9/puddle.webp", "물웅덩이", 9], ["s9/sign.webp", "안내판", 9], ["s9/stroller.webp", "유모차", 9], ["s9/tree.webp", "나무", 9], ["s9/tulips.webp", "튤립", 9], ["s10/bike.webp", "자전거", 10], ["s10/bin.webp", "쓰레기통", 10], ["s10/box.webp", "택배 상자", 10], ["s10/can.webp", "물뿌리개", 10], ["s10/clothes.webp", "빨래", 10], ["s10/flowerpots.webp", "화분", 10], ["s10/gate.webp", "대문", 10], ["s10/lamp.webp", "가로등", 10], ["s10/leafpile.webp", "낙엽 더미", 10], ["s10/mailbox.webp", "우편함", 10], ["s10/persimmon.webp", "감나무", 10], ["s10/pot.webp", "화분", 10], ["s10/pots.webp", "화분들", 10], ["s10/shoerack.webp", "신발장", 10]];
-const PL=['아이템','동네하천길','할머니댁 마당','넓은 들판','바다 해변','한강','낙엽길','눈 오던 날 제주','냄새 맡기 구간','유모차 구간','집 앞'];
+const DX=[["run_title.webp","영어 게임 UI",0],["run_play.webp","공원 달리기",1],["run_jump.webp","점프 동작",1]];
+const PL=['시작 화면','게임 플레이'];
 $('tabs').innerHTML='<button data-k="-1" class="on">전체<b>'+DX.length+'</b></button>'+PL.map((n,i)=>'<button data-k="'+i+'">'+n+'<b>'+DX.filter(d=>d[2]===i).length+'</b></button>').join('');
 function showDex(k){const list=k<0?DX:DX.filter(d=>d[2]===k);
-  $('dex').innerHTML=list.map((d,i)=>'<div class="cell in" style="animation-delay:'+Math.min(i,24)*25+'ms"><img loading="lazy" src="../art/'+d[0]+'" alt="'+d[1]+'"><span class="no">'+String(i+1).padStart(3,'0')+'</span>'+(k<0?'<span class="pl">'+PL[d[2]]+'</span>':'')+'<span class="nm">'+d[1]+'</span></div>').join('');
+  $('dex').innerHTML=list.map((d,i)=>'<div class="cell in" style="animation-delay:'+Math.min(i,24)*25+'ms"><img loading="lazy" src="img/'+d[0]+'" alt="'+d[1]+'"><span class="no">'+String(i+1).padStart(3,'0')+'</span>'+(k<0?'<span class="pl">'+PL[d[2]]+'</span>':'')+'<span class="nm">'+d[1]+'</span></div>').join('');
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',+b.dataset.k===k));requestAnimationFrame(()=>typeof sizeHz==='function'&&sizeHz())}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showDex(+b.dataset.k)});
 showDex(-1);
 function fitWord(){return;const w=document.querySelector('#end .word');w.style.fontSize='100px';const k=(w.parentElement.clientWidth-parseFloat(getComputedStyle(w.parentElement).paddingLeft)*2)/w.scrollWidth;w.style.fontSize=(100*k*.975)+'px'}
 addEventListener('resize',fitWord);document.fonts&&document.fonts.ready.then(fitWord);fitWord();
-// ── 10곳
-const ST=['동네하천길','할머니댁 마당','넓은 들판','바다 해변','한강','낙엽길','눈 오던 날 제주','냄새 맡기 구간','유모차 구간','집 앞'];
+// ── 현재 게임의 네 가지 배경
+const ST=['벚꽃 노을길','바다 해변','낙엽 길','눈 오는 밤'];
+const STIMG=['run_play','run_beach','run_autumn','run_snow'];
 $('btype').innerHTML=[...ST,...ST].map(s=>'<span>'+s+'</span>').join('');
-$('stTrack').innerHTML='<div class="shead" style="flex:none;width:min(360px,70vw);flex-direction:column;align-items:flex-start;padding:0"><div class="no">03 — 장소</div><h2>소다가<br>다니던 10곳</h2><p style="margin-top:16px">실제로 산책하던 곳을 봄부터 겨울 순서로 놓았습니다.</p></div>'+ST.map((s,i)=>'<div class="stage"><img loading="lazy" src="img/stage'+String(i+1).padStart(2,'0')+'.webp" alt=""><div class="row"><b>'+s+'</b><span>'+String(i+1).padStart(2,'0')+'</span></div></div>').join('');
+$('stTrack').innerHTML='<div class="shead" style="flex:none;width:min(360px,70vw);flex-direction:column;align-items:flex-start;padding:0"><div class="no">03 — 배경</div><h2>네 가지<br>산책길</h2><p style="margin-top:16px">벚꽃 노을에서 해변·낙엽길·눈 오는 밤으로 이어집니다. 현재 게임에서 캡처했습니다.</p></div>'+ST.map((s,i)=>'<div class="stage"><img loading="lazy" src="img/'+STIMG[i]+'.webp" alt="'+s+' 실제 게임 화면"><div class="row"><b>'+s+'</b><span>'+String(i+1).padStart(2,'0')+'</span></div></div>').join('');
 // ── 고친 것 (전·후 끌어서 비교)
-const FX=[['duck','엎드릴 때 하네스가 깨짐','뼈대 가중치를 다시 나눴습니다.',''],['hug','안기는 장면에서 둘이 겹침','자세와 위치를 다시 잡았습니다.',''],['sniff','킁킁할 때 발이 땅에 박힘','발 높이를 재서 다시 맞췄습니다.','full'],['pigeon','비둘기 그림체가 혼자 사실적','게임 그림체에 맞게 단순하게 바꿨습니다.',''],['map','단계 선택이 밋밋함','그림 지도로 바꿨습니다.',''],['bubble','보호 방울이 찌그러져 보임','동그란 방울로 다시 그렸습니다.','full']];
-const SRC={map:['map','map2'],bubble:['item_bubble','shield_round']};
+const FX=[['run_menu','단계 선택에서 바로 달리기로','옛 단계 지도에서 현재의 소다 테마 시작 화면으로 바꿨습니다.',''],['run_play','길어지는 몸이 만드는 위험','이전 이야기형 러너에서 꼬리 회피와 청소기 추격을 담은 소다런으로 발전시켰습니다.','']];
+const SRC={run_menu:['map2','run_title'],run_play:['found','run_play']};
 $('cmps').innerHTML=FX.map(([n,a,b,f])=>{const [x,y]=SRC[n]||[n+'_before',n+'_after'];const ar=n==='sniff'?'4/1':n==='hug'?'853/360':n==='bubble'?'21/9':'16/9';
   return '<div class="cmpbox rv '+f+'"><div class="cmp" style="aspect-ratio:'+ar+'"><img src="img/'+y+'.webp" alt=""><div class="b"><img src="img/'+x+'.webp" alt=""></div><div class="h"></div><span class="t l">전</span><span class="t r">후</span></div><h3>'+a+'</h3><p>'+b+'</p></div>'}).join('');
 document.querySelectorAll('.cmp').forEach(c=>{const b=c.querySelector('.b'),h=c.querySelector('.h');let drag=false;
