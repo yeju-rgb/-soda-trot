@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Soda Run — 만든 과정</title>
-<meta name="description" content="간식을 먹을수록 길어지는 소다런. 반려견 사진부터 3D 캐릭터, 공원 그래픽과 게임 모션까지 만든 과정">
+<meta name="description" content="소다 눈높이로 달리는 1인칭 소다런. 사진부터 3D 캐릭터·게임 구현·폰 최적화까지 만든 과정">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--bg:#fff;--ink:#111;--sub:#8a8a8a;--line:#11111518;--ease:cubic-bezier(.2,.7,.1,1)}
@@ -240,13 +240,13 @@ nav{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-fil
 
 <section id="hero"><div class="st">
   <div class="giant en" aria-hidden="true"><span>SODA</span> <span>RUN</span></div>
-  <div class="meta"><div><b>간식을 먹을수록 길어지는 3D 러너, 소다런</b>사진 한 장에서 시작해 캐릭터·3D·게임까지 혼자 만들었습니다.</div><div class="hint"><i></i>아래로</div></div>
+  <div class="meta"><div><b>소다 눈높이로 달리는 1인칭 3D 러너, 소다런</b>사진 한 장에서 시작해 캐릭터·3D·게임까지 혼자 만들었습니다.</div><div class="hint"><i></i>아래로</div></div>
 </div></section>
 
 <section id="intro"><div class="st"><div>
   <div class="k">소개</div>
-  <p class="big" id="say">간식을 먹으면 소다의 몸이 길어집니다. 길어진 꼬리와 장애물을 피하고, 뒤쫓는 청소기에서 달아납니다. 네 가지 산책길에서 얼마나 오래 달릴 수 있을까요?</p>
-  <div class="facts"><div><b class="en">4</b>산책 배경</div><div><b class="en">3</b>달리기 · 점프 · 엎드리기</div><div><b class="en">∞</b>길어지는 러너</div></div>
+  <p class="big" id="say">소다의 눈높이로 산책길을 달립니다. 간식을 모으고 점프하거나 몸을 낮춰 장애물을 피합니다. 네 가지 배경과 청소기 추격은 유지하면서, 폰에서 가볍게 돌아가도록 다듬었습니다.</p>
+  <div class="facts"><div><b class="en">4</b>산책 배경</div><div><b class="en">3</b>달리기 · 점프 · 엎드리기</div><div><b class="en">∞</b>1인칭 러너</div></div>
 </div></div></section>
 
 <section id="process" class="sec hz"><div class="st">
@@ -260,8 +260,8 @@ nav{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-fil
       <div class="pics" style="flex-direction:column;align-items:flex-start"><img class="wide" src="img/turnaround.webp" alt=""></div></div>
     <div class="panel"><div><div class="pn en">04</div><h3>3D 모델 · 뼈대</h3><p class="d">Blender에서 만든 뼈대를 연결하고, 게임 안에서 달리기·점프·엎드리기를 다듬었습니다.</p></div>
       <div class="pics"><img src="img/3d_v2.webp" alt=""><img src="img/blender.webp" alt=""></div></div>
-    <div class="panel"><div><div class="pn en">05</div><h3>게임 연출</h3><p class="d">길어지는 몸과 꼬리, 장애물 회피와 청소기 추격을 한 판의 플레이로 연결했습니다.</p></div>
-      <div class="pics"><img src="img/run_play.webp" alt="소다런 공원 달리기"><img src="img/run_jump.webp" alt="소다런 점프 동작"></div></div>
+    <div class="panel"><div><div class="pn en">05</div><h3>게임 연출</h3><p class="d">소다 눈높이의 1인칭 시점에서 간식 수집·장애물 회피·청소기 추격을 연결했습니다.</p></div>
+      <div class="pics"><img src="img/run_play.webp?v=fp1" alt="소다런 공원 달리기"><img src="img/run_jump.webp?v=fp1" alt="소다런 점프 동작"></div></div>
   </div>
   <div class="count"><b id="pcN">01</b> / 05</div>
 </div></section>
@@ -285,10 +285,10 @@ nav{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-fil
 
 <section id="end">
   <div class="top">
-    <div class="rv"><div class="no">05 — 플레이</div><h2>얼마나 길게,<br>얼마나 멀리<br>달릴 수 있을까요.</h2><div class="btns"><a class="btn" href="../run/">게임 하기 ↗</a><a class="btn line" href="https://yeju-rgb.github.io/portfolio/">포트폴리오로</a></div></div>
-    <div class="shot rv"><video controls muted playsinline preload="none" poster="img/run_play.webp" src="img/run_motion.webm" aria-label="현재 소다런 플레이 모션 영상"></video><span>현재 소다런 · 공원 플레이 모션 · 소리 없는 영상</span></div>
+    <div class="rv"><div class="no">05 — 플레이</div><h2>소다의 눈으로,<br>얼마나 멀리<br>달릴 수 있을까요.</h2><div class="btns"><a class="btn" href="../run/">게임 하기 ↗</a><a class="btn line" href="https://yeju-rgb.github.io/portfolio/">포트폴리오로</a></div></div>
+    <div class="shot rv"><video controls muted playsinline preload="none" poster="img/run_play.webp?v=fp1" src="img/run_motion.webm?v=fp1" aria-label="현재 소다런 플레이 모션 영상"></video><span>현재 소다런 · 1인칭 플레이 모션 · 소리 없는 영상</span></div>
   </div>
-  <div class="info"><div><small>맡은 일</small>기획 · 캐릭터 · 3D · 개발</div><div><small>구성</small>무한 러너 · 4개 배경<br>몸 길이 성장 · 꼬리 회피 · 청소기 추격</div><div><small>도구</small>Seedream · Meshy · Blender<br>Three.js · Claude Code · Codex</div><div><small>만든 때</small>2026</div></div>
+  <div class="info"><div><small>맡은 일</small>기획 · 캐릭터 · 3D · 개발</div><div><small>구성</small>무한 러너 · 4개 배경<br>1인칭 시점 · 간식 수집 · 청소기 추격</div><div><small>도구</small>Seedream · Meshy · Blender<br>Three.js · Claude Code · Codex</div><div><small>만든 때</small>2026</div></div>
   <div class="word" aria-hidden="true">Soda Run</div>
 </section>
 
@@ -298,7 +298,7 @@ nav{background:none;border:0;padding:0;backdrop-filter:none;-webkit-backdrop-fil
 <script>
 const $=id=>document.getElementById(id),cl=t=>Math.min(1,Math.max(0,t)),isM=()=>innerWidth<760||innerHeight>innerWidth*1.1;
 // ── 에셋 도감 (12-22 예주: 띠 → 장소별 도감)
-const DX=[["run_title.webp","영어 게임 UI",0],["run_play.webp","공원 달리기",1],["run_jump.webp","점프 동작",1]];
+const DX=[["run_title.webp?v=fp1","영어 게임 UI",0],["run_play.webp?v=fp1","공원 달리기",1],["run_jump.webp?v=fp1","점프 동작",1]];
 const PL=['시작 화면','게임 플레이'];
 $('tabs').innerHTML='<button data-k="-1" class="on">전체<b>'+DX.length+'</b></button>'+PL.map((n,i)=>'<button data-k="'+i+'">'+n+'<b>'+DX.filter(d=>d[2]===i).length+'</b></button>').join('');
 function showDex(k){const list=k<0?DX:DX.filter(d=>d[2]===k);
@@ -314,7 +314,7 @@ const STIMG=['run_play','run_beach','run_autumn','run_snow'];
 $('btype').innerHTML=[...ST,...ST].map(s=>'<span>'+s+'</span>').join('');
 $('stTrack').innerHTML='<div class="shead" style="flex:none;width:min(360px,70vw);flex-direction:column;align-items:flex-start;padding:0"><div class="no">03 — 배경</div><h2>네 가지<br>산책길</h2><p style="margin-top:16px">벚꽃 노을에서 해변·낙엽길·눈 오는 밤으로 이어집니다. 현재 게임에서 캡처했습니다.</p></div>'+ST.map((s,i)=>'<div class="stage"><img loading="lazy" src="img/'+STIMG[i]+'.webp" alt="'+s+' 실제 게임 화면"><div class="row"><b>'+s+'</b><span>'+String(i+1).padStart(2,'0')+'</span></div></div>').join('');
 // ── 고친 것 (전·후 끌어서 비교)
-const FX=[['run_menu','단계 선택에서 바로 달리기로','옛 단계 지도에서 현재의 소다 테마 시작 화면으로 바꿨습니다.',''],['run_play','길어지는 몸이 만드는 위험','이전 이야기형 러너에서 꼬리 회피와 청소기 추격을 담은 소다런으로 발전시켰습니다.','']];
+const FX=[['run_menu','단계 선택에서 바로 달리기로','옛 단계 지도에서 현재의 소다 테마 시작 화면으로 바꿨습니다.',''],['run_play','소다 눈높이로 바꾼 달리기','간식과 장애물에 집중하는 1인칭으로 바꾸고, 폰의 렌더링 부하를 줄였습니다.','']];
 const SRC={run_menu:['map2','run_title'],run_play:['found','run_play']};
 $('cmps').innerHTML=FX.map(([n,a,b,f])=>{const [x,y]=SRC[n]||[n+'_before',n+'_after'];const ar=n==='sniff'?'4/1':n==='hug'?'853/360':n==='bubble'?'21/9':'16/9';
   return '<div class="cmpbox rv '+f+'"><div class="cmp" style="aspect-ratio:'+ar+'"><img src="img/'+y+'.webp" alt=""><div class="b"><img src="img/'+x+'.webp" alt=""></div><div class="h"></div><span class="t l">전</span><span class="t r">후</span></div><h3>'+a+'</h3><p>'+b+'</p></div>'}).join('');
